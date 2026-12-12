@@ -34,27 +34,23 @@ export default function AboutPage() {
   );
 }
 
+
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
+    <section className="relative isolate overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-28">
       <div
         aria-hidden="true"
-        className="hero-atmosphere absolute inset-x-0 top-0 -z-10 h-full"
+        className="hero-atmosphere absolute inset-0 -z-10"
       />
 
       <Container className="relative">
-        <p className="hero-eyebrow">
-          <span className="hero-eyebrow-dot" />
-          About Polityra
-        </p>
-
-        <h1 className="mt-9 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
+        <h1 className="max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
           Open technology.
           <br />
           <span className="hero-title-accent">Built for everyone.</span>
         </h1>
 
-        <p className="hero-description mt-8 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+        <p className="hero-description mt-6 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
           Polityra is an independent organization creating open-source
           projects that make useful technology, tools, and knowledge more
           accessible.
@@ -63,6 +59,7 @@ function Hero() {
     </section>
   );
 }
+
 
 function Purpose() {
   return (

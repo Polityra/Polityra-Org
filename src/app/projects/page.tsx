@@ -31,31 +31,26 @@ export default function ProjectsPage() {
 
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
+    <section className="relative isolate overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-28">
       <div
         aria-hidden="true"
-        className="hero-atmosphere absolute inset-x-0 top-0 -z-10 h-full"
+        className="hero-atmosphere absolute inset-0 -z-10"
       />
 
-      <Container>
-        <p className="hero-eyebrow">
-          <span className="hero-eyebrow-dot" />
-          The Polityra ecosystem
-        </p>
-
-        <h1 className="mt-9 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
+      <Container className="relative">
+        <h1 className="max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
           Independent ideas.
           <br />
           <span className="hero-title-accent">Shared openness.</span>
         </h1>
 
-        <p className="hero-description mt-8 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+        <p className="hero-description mt-6 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
           Every Polityra project has its own purpose and direction. Explore
           what each initiative is working toward and discover the ideas behind
           them.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
             href="#current-projects"
             className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cobalt px-7 text-sm font-semibold text-white transition-colors hover:bg-cobalt-dark"

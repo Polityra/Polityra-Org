@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Navbar } from "@/components/navigation/universal/navbar";
+import { Footer } from "@/components/navigation/universal/footer";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -41,7 +43,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <main id="main-content">{children}</main>
+        {/* Persistent shell: the navbar and footer live in the root layout so
+            they stay mounted and never flash while pages stream in. The
+            navbar's async auth check is wrapped in its own <Suspense>
+            boundary inside Navbar, so it doesn't block this shell. */}
+        <div className="flex min-h-screen flex-col bg-canvas text-ink">
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </div>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

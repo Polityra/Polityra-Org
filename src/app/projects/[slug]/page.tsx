@@ -86,13 +86,13 @@ type Project = NonNullable<ReturnType<typeof getProject>>;
 
 function Hero({ project }: { project: Project }) {
   return (
-    <section className="relative isolate overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-36">
+    <section className="relative isolate overflow-hidden pb-6 pt-16 sm:pb-8 sm:pt-24">
       <div
         aria-hidden="true"
-        className="hero-atmosphere absolute inset-x-0 top-0 -z-10 h-full"
+        className="hero-atmosphere absolute inset-0 -z-10"
       />
 
-      <Container>
+      <Container className="relative">
         <Link
           href="/projects"
           className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-cobalt"
@@ -101,16 +101,11 @@ function Hero({ project }: { project: Project }) {
           All projects
         </Link>
 
-        <div className="mt-12">
-          <p className="hero-eyebrow">
-            <span className="hero-eyebrow-dot" />
-            {project.category}
-          </p>
-
-          <div className="mt-9 flex min-h-20 items-center">
+        <div className="mt-7">
+          <div className="flex min-h-16 items-center">
             {project.logo ? (
               <Image
-                className="h-auto max-h-24 w-auto max-w-[280px] object-contain object-left"
+                className="h-auto max-h-20 w-auto max-w-[280px] object-contain object-left"
                 src={project.logo}
                 alt={`${project.name} logo`}
                 width={320}
@@ -130,15 +125,15 @@ function Hero({ project }: { project: Project }) {
             )}
           </div>
 
-          <h1 className="mt-7 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-6xl">
+          <h1 className="mt-5 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-6xl">
             {project.name}
           </h1>
 
-          <p className="hero-description mt-7 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+          <p className="hero-description mt-6 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
             {project.fullDescription}
           </p>
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-7 flex flex-wrap gap-3">
             {project.repository ? (
               <a
                 href={project.repository}

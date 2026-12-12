@@ -32,27 +32,23 @@ export default function ContactPage() {
   );
 }
 
+
 function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
+    <section className="relative isolate overflow-hidden pb-6 pt-20 sm:pb-8 sm:pt-28">
       <div
         aria-hidden="true"
-        className="hero-atmosphere absolute inset-x-0 top-0 -z-10 h-full"
+        className="hero-atmosphere absolute inset-0 -z-10"
       />
 
-      <Container>
-        <p className="hero-eyebrow">
-          <span className="hero-eyebrow-dot" />
-          Contact
-        </p>
-
-        <h1 className="mt-9 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
+      <Container className="relative">
+        <h1 className="max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
           Connect through
           <br />
           <span className="hero-title-accent">open work.</span>
         </h1>
 
-        <p className="hero-description mt-8 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
+        <p className="hero-description mt-6 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8">
           Polityra has not published a general contact address or contact
           form. The public GitHub organization is the verified starting point
           for exploring its projects.

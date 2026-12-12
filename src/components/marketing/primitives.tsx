@@ -1,17 +1,13 @@
 import type { ReactNode } from "react";
-import { Navbar } from "@/components/navigation/universal/navbar";
-import { Footer } from "@/components/navigation/universal/footer";
 import { cn } from "@/lib/utils/cn";
 
-/** Navbar + footer frame shared by every marketing page. */
+/**
+ * Content wrapper for marketing pages. The navbar + footer shell lives in the
+ * root layout (src/app/layout.tsx) so it persists across client-side
+ * navigation instead of remounting (and flashing) on every page change.
+ */
 export function PageShell({ children }: { children: ReactNode }) {
-  return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
-    </div>
-  );
+  return <>{children}</>;
 }
 
 export function Container({ className, children }: { className?: string; children: ReactNode }) {

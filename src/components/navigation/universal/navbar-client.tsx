@@ -105,11 +105,11 @@ export function NavbarClient({ authenticated }: { authenticated: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-useEffect(() => {
-  setMounted(true);
-}, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -132,156 +132,156 @@ useEffect(() => {
     };
   }, [open]);
 
-  
-return (
-  <>
-    <header
-      className={cn(
-        "sticky top-0 z-[9999] isolate w-full transition-[background-color,border-color,backdrop-filter] duration-200",
-        scrolled || open
-          ? "border-b border-line bg-canvas/95 backdrop-blur-xl"
-          : "border-b border-transparent bg-canvas/80",
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Logo onClick={() => setOpen(false)} />
 
-        {/* Desktop navigation */}
-        <nav
-          aria-label="Main navigation"
-          className="hidden items-center gap-0.5 md:flex"
-        >
-          {MENUS.map((menu) => (
-            <NavDropdown
-              key={menu.label}
-              label={menu.label}
-              links={menu.links}
-            />
-          ))}
+  return (
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-[9999] isolate w-full transition-[background-color,border-color,backdrop-filter] duration-200",
+          scrolled || open
+            ? "border-b border-line bg-canvas/95 backdrop-blur-xl"
+            : "border-b border-transparent bg-canvas/80",
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+          <Logo onClick={() => setOpen(false)} />
 
-        
-        </nav>
+          {/* Desktop navigation */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-0.5 md:flex"
+          >
+            {MENUS.map((menu) => (
+              <NavDropdown
+                key={menu.label}
+                label={menu.label}
+                links={menu.links}
+              />
+            ))}
 
-        {/* Desktop actions */}
-        <div className="hidden items-center gap-2 md:flex">
-          {authenticated ? (
-            <Button asChild variant="dark" size="sm" className="rounded-full px-4">
-              <Link href="/dashboard">Open workspace</Link>
-            </Button>
-          ) : (
-            <>
-              
 
-              <Button
-                asChild
-                variant="dark"
-                size="sm"
-                className="rounded-full px-4"
-              >
-                <Link href="https://github.com/polityra">Get started</Link>
+          </nav>
+
+          {/* Desktop actions */}
+          <div className="hidden items-center gap-2 md:flex">
+            {authenticated ? (
+              <Button asChild variant="dark" size="sm" className="rounded-full px-4">
+                <Link href="https://github.com/polityra">Github</Link>
               </Button>
-            </>
-          )}
-        </div>
+            ) : (
+              <>
 
-        {/* Mobile hamburger */}
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          className="relative z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
-      </div>
-    </header>
 
-    {/* Mobile menu rendered outside navbar stacking context */}
-    {mounted &&
-      createPortal(
-        <div
-          id="mobile-navigation"
-          aria-hidden={!open}
-          className={cn(
-            "fixed inset-x-0 bottom-0 top-16 z-[10000] overflow-y-auto overscroll-contain",
-            "border-t border-line bg-canvas px-5 pb-10 pt-5",
-            "shadow-[0_20px_40px_rgba(0,0,0,0.10)]",
-            "transition-[opacity,visibility] duration-200 md:hidden",
-            open
-              ? "visible opacity-100"
-              : "invisible pointer-events-none opacity-0",
-          )}
-        >
-          <div className="mx-auto max-w-xl">
-            <nav
-              aria-label="Mobile navigation"
-              className="space-y-6"
-            >
-              {MENUS.map((menu) => (
-                <section key={menu.label}>
-                  <p className="px-3 pb-2 pt-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                    {menu.label}
-                  </p>
-
-                  <div className="space-y-1">
-                    {menu.links.map((link) => (
-                      <MenuLink
-                        key={link.label}
-                        link={link}
-                        onClick={() => setOpen(false)}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
-
-              <section className="border-t border-line pt-4">
-               
-              </section>
-            </nav>
-
-            {/* Mobile authentication actions */}
-            <div className="mt-7 grid grid-cols-2 gap-3">
-              {authenticated ? (
                 <Button
                   asChild
                   variant="dark"
-                  size="lg"
-                  className="col-span-2"
+                  size="sm"
+                  className="rounded-full px-4"
                 >
-                  <Link
-                    href="/dashboard"
-                    onClick={() => setOpen(false)}
-                  >
-                    Open workspace
-                  </Link>
+                  <Link href="https://github.com/polityra">Get started</Link>
                 </Button>
-              ) : (
-                <>
-                 
+              </>
+            )}
+          </div>
 
-                  <Button asChild variant="dark" size="lg">
+          {/* Mobile hamburger */}
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="relative z-20 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile menu rendered outside navbar stacking context */}
+      {mounted &&
+        createPortal(
+          <div
+            id="mobile-navigation"
+            aria-hidden={!open}
+            className={cn(
+              "fixed inset-x-0 bottom-0 top-16 z-[10000] overflow-y-auto overscroll-contain",
+              "border-t border-line bg-canvas px-5 pb-10 pt-5",
+              "shadow-[0_20px_40px_rgba(0,0,0,0.10)]",
+              "transition-[opacity,visibility] duration-200 md:hidden",
+              open
+                ? "visible opacity-100"
+                : "invisible pointer-events-none opacity-0",
+            )}
+          >
+            <div className="mx-auto max-w-xl">
+              <nav
+                aria-label="Mobile navigation"
+                className="space-y-6"
+              >
+                {MENUS.map((menu) => (
+                  <section key={menu.label}>
+                    <p className="px-3 pb-2 pt-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                      {menu.label}
+                    </p>
+
+                    <div className="space-y-1">
+                      {menu.links.map((link) => (
+                        <MenuLink
+                          key={link.label}
+                          link={link}
+                          onClick={() => setOpen(false)}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+
+                <section className="border-t border-line pt-4">
+
+                </section>
+              </nav>
+
+              {/* Mobile authentication actions */}
+              <div className="mt-7 grid grid-cols-2 gap-3">
+                {authenticated ? (
+                  <Button
+                    asChild
+                    variant="dark"
+                    size="lg"
+                    className="col-span-2"
+                  >
                     <Link
                       href="https://github.com/polityra"
                       onClick={() => setOpen(false)}
                     >
-                      Get started
+                      Github
                     </Link>
                   </Button>
-                </>
-              )}
+                ) : (
+                  <>
+
+
+                    <Button asChild variant="dark" size="lg">
+                      <Link
+                        href="https://github.com/polityra"
+                        onClick={() => setOpen(false)}
+                      >
+                        Get started
+                      </Link>
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body,
-      )}
-  </>
-);
+          </div>,
+          document.body,
+        )}
+    </>
+  );
 
 }

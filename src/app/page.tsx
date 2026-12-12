@@ -86,10 +86,7 @@ function Hero() {
       />
 
       <Container className="flex min-h-[760px] flex-col items-center pb-24 pt-40 text-center sm:min-h-[850px] sm:pt-48">
-        <div className="animate-fade-up hero-eyebrow">
-          <span className="hero-eyebrow-dot" />
-          Independent open-source organization
-        </div>
+        
 
         <h1 className="animate-fade-up mt-9 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
           Building technology.
@@ -527,10 +524,7 @@ function FocusAreas() {
           </div>
         </div>
 
-        <p className="mt-8 max-w-3xl text-xs leading-6 text-muted">
-          Project descriptions explain intended direction and scope. They do
-          not imply that every planned capability is currently available.
-        </p>
+     
       </Container>
     </section>
   );
