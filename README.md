@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./images/banner.png" alt="Polityra Atlas" width="100%">
+</p>
+
 # Polityra
 
 The official website for [Polityra](https://polityra.org), an independent
