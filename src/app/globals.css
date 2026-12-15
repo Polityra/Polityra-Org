@@ -25,9 +25,10 @@
   --color-surface-hover: #f0f1f5;
 
   /* Text */
-  --color-foreground: #151827;
-  --color-muted: #3b3c40;
-  --color-muted-dim: #9299a8;
+--color-foreground: #151827;   /* headings */
+--color-body: #3f4557;         /* paragraphs, ~9:1 */
+--color-muted: #5b6275;        /* secondary text, ~6:1 */
+--color-muted-dim: #6b7385;    /* captions, ~4.8:1 (AA) */
 
   /* Borders */
   --color-line: #e5e8ee;
@@ -224,6 +225,19 @@ button:focus-visible {
   /* no z-index here, the -z-10 class in the JSX handles layering */
 }
 
+.hero-atmosphere {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+}
+
+.hero-title-accent {
+  background: linear-gradient(90deg, #323fd1 0%, #5b3df5 60%, #7b4dff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
 .hero-atmosphere::before,
 .hero-atmosphere::after {
   content: "";
@@ -323,7 +337,7 @@ button:focus-visible {
 }
 
 .hero-description {
-  color: var(--color-muted);
+  color: #1e1e1e;
 }
 
 .hero-discover {

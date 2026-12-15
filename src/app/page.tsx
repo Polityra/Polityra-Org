@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,11 +5,12 @@ import {
   BookOpen,
   Code2,
   Compass,
+  Eye,
   FileSearch,
   GitBranch,
   Globe2,
+  Handshake,
   Layers3,
-  LockKeyhole,
   Search,
   ShieldCheck,
   Sparkles,
@@ -26,8 +26,6 @@ import {
   SectionHeading,
 } from "@/components/marketing/primitives";
 import { pageMetadata } from "@/lib/seo";
-
-import { FolderOpenDot, MessagesCircle, TableOfContents, MousePointerClick, MoveDown, GitCompareArrows } from "lucide-react";
 
 export const metadata = pageMetadata({
   title: "Polityra — Open-Source Projects for Research & Technology",
@@ -58,10 +56,11 @@ export default function Home() {
       />
 
       <Hero />
+      <ValuesStrip />
       <Introduction />
       <Projects />
       <Principles />
-      <FocusAreas />
+      <HowItWorks />
       <Community />
       <FinalCta />
     </PageShell>
@@ -75,9 +74,10 @@ export default function Home() {
 function Hero() {
   return (
     <section className="relative -mt-16 isolate overflow-hidden">
+      {/* Glow is masked so the top of the hero stays light and the text readable */}
       <div
         aria-hidden="true"
-        className="hero-atmosphere animate-drift absolute -inset-x-[5%] inset-y-0 -z-10"
+        className="hero-atmosphere hero-atmosphere-masked animate-drift absolute -inset-x-[5%] inset-y-0 -z-10"
       />
 
       <div
@@ -85,18 +85,15 @@ function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-b from-transparent to-background"
       />
 
-      <Container className="flex min-h-[760px] flex-col items-center pb-24 pt-40 text-center sm:min-h-[850px] sm:pt-48">
-        
+      <Container className="flex min-h-[760px] flex-col items-center pb-20 pt-36 text-center sm:min-h-[860px] sm:pt-44">
 
-        <h1 className="animate-fade-up mt-9 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-[5.5rem] lg:text-[6.5rem]">
+        <h1 className="animate-fade-up mt-8 max-w-4xl text-[3.1rem] font-semibold leading-[0.98] tracking-[-0.055em] text-[#1b1f33] sm:text-[5.5rem] lg:text-[6.5rem]">
           Building technology.
           <br />
-          <span className="hero-title-accent">
-            Opening possibilities.
-          </span>
+          <span className="hero-title-accent">Opening possibilities.</span>
         </h1>
 
-        <p className="animate-fade-up hero-description mt-7 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8 [animation-delay:80ms]">
+        <p className="animate-fade-up mt-7 max-w-2xl text-base leading-7 text-body sm:text-lg sm:leading-8 [animation-delay:80ms]">
           Independent projects. Shared purpose. Polityra brings open-source
           technology together to make research, creation, and digital tools
           more accessible to everyone.
@@ -106,7 +103,7 @@ function Hero() {
           <Button
             asChild
             size="lg"
-            className="h-12 rounded-full bg-[var(--accent)] px-7 text-[#101016] hover:bg-[var(--accent-hover)]"
+            className="h-12 rounded-full bg-[var(--accent)] px-7 text-white hover:bg-[var(--accent-hover)]"
           >
             <Link href="/projects">
               Explore projects
@@ -118,7 +115,7 @@ function Hero() {
             asChild
             variant="outline"
             size="lg"
-            className="h-12 rounded-full border-line bg-surface/70 px-7 backdrop-blur-sm"
+            className="h-12 rounded-full border-line bg-white/85 px-7 backdrop-blur-sm"
           >
             <Link href="/community">
               Get involved
@@ -126,14 +123,6 @@ function Hero() {
             </Link>
           </Button>
         </div>
-
-        <a
-          href="#introduction"
-          className="hero-discover animate-fade-up mt-14 inline-flex items-center gap-2 text-xs font-medium tracking-wide [animation-delay:240ms]"
-        >
-          Discover Polityra
-          <span aria-hidden="true">↓</span>
-        </a>
 
         <HeroPreview />
       </Container>
@@ -153,13 +142,15 @@ function HeroPreview() {
       title: "Research and analysis",
       description: "Explore complex global developments.",
       tag: "Polityra Atlas",
+      href: "/projects/polityra-atlas",
     },
     {
       icon: Layers3,
       number: "02",
       title: "Website creation",
-      description: "Explore accessible website-building tools.",
+      description: "Build and refine websites with AI assistance.",
       tag: "Polityra Studio",
+      href: "/projects/polityra-studio",
     },
     {
       icon: Code2,
@@ -167,12 +158,13 @@ function HeroPreview() {
       title: "Open technology",
       description: "Build, understand, and share digital tools.",
       tag: "Open source",
+      href: "/community",
     },
   ];
 
   return (
-    <div className="animate-fade-up mt-20 w-full max-w-5xl text-left [animation-delay:320ms]">
-      <div className="overflow-hidden rounded-[24px] border border-line bg-surface/90 p-4 shadow-[0_30px_100px_rgba(20,40,60,0.10)] backdrop-blur-xl sm:rounded-[30px] sm:p-7">
+    <div className="animate-fade-up mt-16 w-full max-w-5xl text-left [animation-delay:320ms]">
+      <div className="overflow-hidden rounded-[24px] border border-line bg-surface/90 p-4 shadow-[0_30px_100px_rgba(20,40,60,0.12)] backdrop-blur-xl sm:rounded-[30px] sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt text-white">
@@ -187,7 +179,7 @@ function HeroPreview() {
             </div>
           </div>
 
-          <span className="rounded-full border border-line bg-canvas px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          <span className="rounded-full border border-line bg-canvas px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
             Independent projects
           </span>
         </div>
@@ -197,9 +189,10 @@ function HeroPreview() {
             const Icon = item.icon;
 
             return (
-              <div
+              <Link
                 key={item.number}
-                className="rounded-2xl border border-line bg-canvas p-5 sm:p-6"
+                href={item.href}
+                className="group rounded-2xl border border-line bg-canvas p-5 transition-all hover:-translate-y-0.5 hover:border-cobalt-200 hover:bg-cobalt-50 sm:p-6"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
@@ -219,12 +212,13 @@ function HeroPreview() {
                   {item.description}
                 </p>
 
-                <div className="mt-6 border-t border-line pt-4">
-                  <span className="text-xs font-medium text-cobalt">
+                <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+                  <span className="text-xs font-semibold text-cobalt-700">
                     {item.tag}
                   </span>
+                  <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-cobalt-700" />
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -237,7 +231,7 @@ function HeroPreview() {
             </span>
           </div>
 
-          <span className="font-mono text-[10px] uppercase tracking-wider text-white/45">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-white/60">
             Open source · Shared knowledge
           </span>
         </div>
@@ -247,26 +241,61 @@ function HeroPreview() {
 }
 
 /* -------------------------------- */
+/* VALUES STRIP                     */
+/* -------------------------------- */
+
+function ValuesStrip() {
+  const items = [
+    { icon: GitBranch, label: "Open source" },
+    { icon: Eye, label: "Transparent development" },
+    { icon: ShieldCheck, label: "Privacy-minded" },
+    { icon: Handshake, label: "Community-built" },
+  ];
+
+  return (
+    <section className="border-b border-line bg-surface">
+      <Container>
+        <ul className="grid grid-cols-2 divide-x divide-line md:grid-cols-4">
+          {items.map(({ icon: Icon, label }) => (
+            <li
+              key={label}
+              className="flex items-center justify-center gap-3 px-4 py-6 text-sm font-medium text-ink"
+            >
+              <Icon className="size-4 text-cobalt" />
+              {label}
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+/* -------------------------------- */
 /* INTRODUCTION                     */
 /* -------------------------------- */
 
 function Introduction() {
+  const points = [
+    { value: "Independent", label: "Each project sets its own direction" },
+    { value: "Open", label: "Public code and honest limitations" },
+    { value: "Shared", label: "One purpose behind different tools" },
+  ];
+
   return (
     <section id="introduction" className="py-24 sm:py-32">
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeading
-              eyebrow="About Polityra"
-              title={
-                <>
-                  Different projects.
-                  <br />
-                  <span className="text-cobalt">A shared purpose.</span>
-                </>
-              }
-            />
-          </div>
+          <SectionHeading
+            eyebrow="About Polityra"
+            title={
+              <>
+                Different projects.
+                <br />
+                <span className="text-cobalt-700">A shared purpose.</span>
+              </>
+            }
+          />
 
           <div className="pt-2">
             <p className="text-xl font-medium leading-8 tracking-tight text-ink sm:text-2xl sm:leading-9">
@@ -274,13 +303,13 @@ function Introduction() {
               build upon.
             </p>
 
-            <p className="mt-6 text-[15px] leading-7 text-muted">
+            <p className="mt-6 text-[15px] leading-7 text-body">
               Polityra brings independent open-source projects together under
               one organization. Each project addresses a different need and
               follows its own direction.
             </p>
 
-            <p className="mt-4 text-[15px] leading-7 text-muted">
+            <p className="mt-4 text-[15px] leading-7 text-body">
               What connects them is a belief that people should be able to
               understand the tools they use, take part in their development,
               and build on shared work.
@@ -288,13 +317,26 @@ function Introduction() {
 
             <Link
               href="/about"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cobalt transition-colors hover:text-ink"
+              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cobalt-700 transition-colors hover:text-ink"
             >
               More about Polityra
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
+
+        <dl className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
+          {points.map((point) => (
+            <div key={point.value} className="bg-surface p-7 sm:p-8">
+              <dt className="text-2xl font-semibold tracking-tight text-ink">
+                {point.value}
+              </dt>
+              <dd className="mt-2 text-sm leading-6 text-muted">
+                {point.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );
@@ -306,7 +348,7 @@ function Introduction() {
 
 function Projects() {
   return (
-    <section className="border-y border-line bg-surface py-24 sm:py-32">
+    <section className="border-y border-line bg-canvas py-24 sm:py-32">
       <Container>
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
@@ -318,7 +360,7 @@ function Projects() {
           <Button
             asChild
             variant="outline"
-            className="w-fit shrink-0 rounded-full"
+            className="w-fit shrink-0 rounded-full bg-surface"
           >
             <Link href="/projects">
               All projects
@@ -344,7 +386,7 @@ function Projects() {
 }
 
 /* -------------------------------- */
-/* PRINCIPLES                       */
+/* PRINCIPLES (bento)               */
 /* -------------------------------- */
 
 function Principles() {
@@ -375,119 +417,51 @@ function Principles() {
           description="We believe in building things that others can understand, learn from, and improve."
         />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {principles.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <div
-                key={item.title}
-                className="rounded-3xl border border-line bg-surface p-7 sm:p-8"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-                    <Icon className="h-5 w-5" />
-                  </div>
-
-                  <span className="font-mono text-xs text-muted">
-                    0{index + 1}
-                  </span>
-                </div>
-
-                <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 text-sm leading-7 text-muted">
-                  {item.text}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 flex flex-col justify-between gap-5 rounded-3xl bg-night p-7 text-white sm:flex-row sm:items-center sm:p-9">
-          <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-lime">
-              Our approach
-            </p>
-
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-              Work others can learn from.
-            </h3>
-
-            <p className="mt-3 text-sm leading-7 text-white/60">
-              Openness means more than sharing code. It means making decisions,
-              limitations, and project direction understandable.
-            </p>
-          </div>
-
-          <Button
-            asChild
-            variant="outline"
-            className="w-fit shrink-0 rounded-full border-white/20 bg-white/[0.05] text-white hover:bg-white/10 hover:text-white"
-          >
-            <Link href="/principles">
-              Our principles
-              <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* -------------------------------- */
-/* FOCUS AREAS                      */
-/* -------------------------------- */
-
-function FocusAreas() {
-  const areas = [
-    {
-      icon: FileSearch,
-      number: "01",
-      title: "Research and analysis",
-      description:
-        "Open Polityra is intended to support research into complex developments, including geopolitical and economic analysis, security, and resilience.",
-      details:
-        "Scenarios, forecasting, reports, and source management.",
-      href: "/projects/polityra-atlas",
-      link: "Explore Polityra Atlas",
-    },
-    {
-      icon: Layers3,
-      number: "02",
-      title: "Website creation",
-      description:
-        "Polityra Studio is a separate project focused on making websites easier to create and manage through AI-assisted workflows.",
-      details:
-        "Website management, AI-assisted workflows, and infrastructure ownership.",
-      href: "/projects/polityra-studio",
-      link: "Explore Polityra Studio",
-    },
-  ];
-
-  return (
-    <section className="border-y border-line bg-canvas py-24 sm:py-32">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div>
-            <SectionHeading
-              eyebrow="Areas of exploration"
-              title="Different questions need different tools."
-              description="Our projects explore different areas of technology while sharing Polityra's open-source approach."
+        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          {/* Dark feature card spans the left column on desktop */}
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-night p-7 text-white sm:p-9 lg:row-span-2">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-24 size-72 rounded-full bg-cobalt/40 blur-3xl"
             />
+
+            <div className="relative">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime">
+                Our approach
+              </p>
+
+              <h3 className="mt-4 text-3xl font-semibold leading-tight tracking-tight">
+                Work others can learn from.
+              </h3>
+
+              <p className="mt-4 text-sm leading-7 text-white/75">
+                Openness means more than sharing code. It means making
+                decisions, limitations, and project direction understandable.
+              </p>
+            </div>
+
+            <Button
+              asChild
+              variant="outline"
+              className="relative mt-10 w-fit rounded-full border-white/25 bg-white/[0.06] text-white hover:bg-white/10 hover:text-white"
+            >
+              <Link href="/principles">
+                Our principles
+                <ArrowUpRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </div>
 
-          <div className="space-y-4">
-            {areas.map((area) => {
-              const Icon = area.icon;
+          <div className="grid gap-4 lg:col-span-2 lg:grid-cols-2">
+            {principles.map((item, index) => {
+              const Icon = item.icon;
 
               return (
-                <article
-                  key={area.number}
-                  className="rounded-3xl border border-line bg-surface p-6 sm:p-8"
+                <div
+                  key={item.title}
+                  className={`rounded-3xl border border-line bg-surface p-7 sm:p-8 ${
+                    index === 0 ? "lg:col-span-2" : ""
+                  }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
@@ -495,36 +469,121 @@ function FocusAreas() {
                     </div>
 
                     <span className="font-mono text-xs text-muted">
-                      {area.number}
+                      0{index + 1}
                     </span>
                   </div>
 
-                  <h3 className="mt-7 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                    {area.title}
+                  <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">
+                    {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-muted">
-                    {area.description}
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-body">
+                    {item.text}
                   </p>
-
-                  <p className="mt-4 border-l-2 border-cobalt/40 pl-3 text-xs leading-6 text-muted">
-                    {area.details}
-                  </p>
-
-                  <Link
-                    href={area.href}
-                    className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cobalt transition-colors hover:text-ink"
-                  >
-                    {area.link}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </article>
+                </div>
               );
             })}
           </div>
         </div>
+      </Container>
+    </section>
+  );
+}
 
-     
+/* -------------------------------- */
+/* HOW IT WORKS (3 steps)           */
+/* -------------------------------- */
+
+function HowItWorks() {
+  const steps = [
+    {
+      icon: Compass,
+      step: "01",
+      title: "Explore",
+      text: "Browse the projects, read their goals, and see what each one is for.",
+      href: "/projects",
+      link: "See projects",
+    },
+    {
+      icon: BookOpen,
+      step: "02",
+      title: "Understand",
+      text: "Read the source and documentation. Limitations are stated openly.",
+      href: "https://github.com/Polityra",
+      link: "Read the code",
+      external: true,
+    },
+    {
+      icon: Users,
+      step: "03",
+      title: "Contribute",
+      text: "Pick something that fits your skills and help move it forward.",
+      href: "/community",
+      link: "Join in",
+    },
+  ];
+
+  return (
+    <section className="border-y border-line bg-surface py-24 sm:py-32">
+      <Container>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cobalt-700">
+            How to get started
+          </p>
+          <h2 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
+            From curiosity to contribution.
+          </h2>
+          <p className="mt-5 text-base leading-7 text-body">
+            Three simple steps, whatever your background.
+          </p>
+        </div>
+
+        <div className="relative mt-14 grid gap-4 md:grid-cols-3">
+          {steps.map((item) => {
+            const Icon = item.icon;
+            const linkClass =
+              "mt-6 inline-flex items-center gap-2 text-sm font-semibold text-cobalt-700 transition-colors hover:text-ink";
+
+            return (
+              <article
+                key={item.step}
+                className="relative rounded-3xl border border-line bg-canvas p-7 sm:p-8"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex size-12 items-center justify-center rounded-2xl bg-cobalt text-white">
+                    <Icon className="size-5" />
+                  </div>
+                  <span className="font-mono text-xs text-muted">
+                    {item.step}
+                  </span>
+                </div>
+
+                <h3 className="mt-8 text-2xl font-semibold tracking-tight text-ink">
+                  {item.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-body">{item.text}</p>
+
+                {item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    {item.link}
+                    <ArrowUpRight className="size-4" />
+                  </a>
+                ) : (
+                  <Link href={item.href} className={linkClass}>
+                    {item.link}
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                )}
+              </article>
+            );
+          })}
+        </div>
       </Container>
     </section>
   );
@@ -561,19 +620,15 @@ function Community() {
   return (
     <section className="py-24 sm:py-32">
       <Container>
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-          <div>
+        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
               eyebrow="Taking part"
               title="Contributions come in many forms."
               description="You don't need to be a developer to make a meaningful contribution to open source."
             />
 
-            <Button
-              asChild
-              variant="dark"
-              className="mt-8 rounded-full px-6"
-            >
+            <Button asChild variant="dark" className="mt-8 rounded-full px-6">
               <Link href="/community">
                 Join the community
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -588,15 +643,17 @@ function Community() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-line bg-surface p-5"
+                  className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-cobalt-200 hover:bg-cobalt-50"
                 >
-                  <Icon className="h-5 w-5 text-cobalt" />
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
+                    <Icon className="size-5" />
+                  </div>
 
                   <h3 className="mt-5 text-base font-semibold text-ink">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-muted">
+                  <p className="mt-2 text-sm leading-6 text-body">
                     {item.text}
                   </p>
                 </div>
@@ -621,7 +678,7 @@ function FinalCta() {
           <Sparkles className="h-5 w-5 text-lime" />
         </div>
 
-        <p className="mt-7 text-xs font-medium uppercase tracking-[0.2em] text-lime">
+        <p className="mt-7 text-xs font-semibold uppercase tracking-[0.2em] text-lime">
           Explore. Understand. Contribute.
         </p>
 
@@ -629,7 +686,7 @@ function FinalCta() {
           Better technology starts with open possibilities.
         </h2>
 
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
           Discover what Polityra is building, explore independent projects,
           and find your own way to take part.
         </p>
@@ -650,7 +707,7 @@ function FinalCta() {
             asChild
             variant="outline"
             size="lg"
-            className="h-12 rounded-full border-white/20 bg-white/[0.05] px-7 text-white hover:bg-white/10 hover:text-white"
+            className="h-12 rounded-full border-white/25 bg-white/[0.06] px-7 text-white hover:bg-white/10 hover:text-white"
           >
             <a
               href="https://github.com/Polityra"
@@ -665,7 +722,7 @@ function FinalCta() {
         </div>
 
         <div className="mt-16 border-t border-white/10 pt-6">
-          <p className="text-xs tracking-wide text-white/35">
+          <p className="text-xs tracking-wide text-white/55">
             POLITYRA · OPEN TECHNOLOGY · SHARED POSSIBILITIES
           </p>
         </div>

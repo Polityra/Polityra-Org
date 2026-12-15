@@ -1,8 +1,9 @@
+/* eslint-disable react/jsx-no-undef */
 /* eslint-disable react/no-unescaped-entities */
 
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FolderOpenDot, MousePointer } from "lucide-react";
+import { FolderOpenDot, Info, MousePointer } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -169,34 +170,38 @@ function ProjectOverview({ project }: { project: Project }) {
   return (
     <section className="border-y border-line bg-surface py-20 sm:py-28">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHeading
-            eyebrow="01 / Project overview"
-            title={
-              <>
-                Understanding the
-                <br />
-                <span className="text-cobalt">bigger picture.</span>
-              </>
-            }
+        <div className="relative overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-cobalt-50 via-white to-white p-8 sm:p-12 lg:p-16">
+          {/* soft glow in the corner */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cobalt/10 blur-3xl"
           />
 
-          <div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-              <Code2 className="h-5 w-5" />
+          <div className="relative">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
+                <Code2 className="h-5 w-5" />
+              </div>
+              <span className="rounded-full border border-cobalt-200 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
+                01 / Project overview
+              </span>
             </div>
 
-            <h2 className="mt-7 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              What it explores
+            <h2 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
+              Understanding the{" "}
+              <span className="text-cobalt-700">bigger picture.</span>
             </h2>
 
-            <p className="mt-5 text-[15px] leading-8 text-muted">
-              {project.note}
-            </p>
-
-            <p className="mt-5 text-[15px] leading-8 text-muted">
+            <p className="mt-8 max-w-4xl text-lg leading-8 text-[#3f4557] sm:text-xl sm:leading-9">
               {project.description}
             </p>
+
+            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-line bg-white/80 p-5 backdrop-blur-sm">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-cobalt-700" />
+              <p className="text-sm leading-7 text-[#5b6275]">
+                {project.note}
+              </p>
+            </div>
           </div>
         </div>
       </Container>
@@ -208,40 +213,63 @@ function FocusAreas({ project }: { project: Project }) {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionHeading
-          eyebrow="02 / Focus areas"
-          title="What the project focuses on."
-          description="The following areas describe the project's scope and intended direction."
-        />
-
-        <div className="mt-12 grid gap-3 sm:grid-cols-2">
-          {project.focusAreas.map((area, index) => (
-            <div
-              key={area}
-              className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-                <CheckCircle2 className="h-4 w-4" />
+        {/* Header, same pattern as 01 and 03 */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
+                <CheckCircle2 className="h-5 w-5" />
               </div>
-
-              <div className="min-w-0 flex-1">
-                <span className="font-mono text-[10px] tracking-wider text-muted">
-                  AREA {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <p className="mt-2 text-sm font-medium leading-6 text-ink">
-                  {area}
-                </p>
-              </div>
+              <span className="rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
+                02 / Focus areas
+              </span>
             </div>
+
+            <h2 className="mt-8 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
+              What the project{" "}
+              <span className="text-cobalt-700">focuses on.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-sm text-base leading-7 text-body">
+            The following areas describe the project's scope and intended
+            direction.
+          </p>
+        </div>
+
+        {/* Cards */}
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {project.focusAreas.map((area, index) => (
+            <article
+              key={area}
+              className="group flex min-h-[200px] flex-col justify-between rounded-3xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-200 hover:shadow-[var(--shadow-panel)] sm:p-7"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt transition-colors group-hover:bg-cobalt group-hover:text-white">
+                  <CheckCircle2 className="size-5" />
+                </div>
+
+                <span className="font-mono text-xs text-muted">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <p className="mt-10 text-lg font-semibold leading-snug tracking-tight text-ink">
+                {area}
+              </p>
+            </article>
           ))}
         </div>
 
-        <p className="mt-7 max-w-2xl text-xs leading-6 text-muted">
-          These items describe the project's focus and intended scope. They
-          should not be interpreted as confirmation that every capability is
-          currently implemented.
-        </p>
+        {/* Disclaimer, same callout style as 01 */}
+        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-line bg-surface p-5">
+          <Info className="mt-0.5 size-5 shrink-0 text-cobalt-700" />
+          <p className="text-sm leading-7 text-muted">
+            These items describe the project's focus and intended scope. They
+            should not be interpreted as confirmation that every capability is
+            currently implemented.
+          </p>
+        </div>
       </Container>
     </section>
   );
@@ -249,51 +277,56 @@ function FocusAreas({ project }: { project: Project }) {
 
 function ProjectAudience({ project }: { project: Project }) {
   return (
-    <section className="border-y border-line bg-surface py-20 sm:py-28">
+    <section className="border-y border-line bg-canvas py-20 sm:py-28">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-              <Users className="h-5 w-5" />
+        <div className="overflow-hidden rounded-[32px] border border-line bg-surface shadow-[0_24px_60px_-30px_rgb(21_24_39/0.18)]">
+          <div className="p-8 sm:p-12 lg:p-16">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
+                <Users className="h-5 w-5" />
+              </div>
+              <span className="rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
+                03 / Intended audience
+              </span>
             </div>
 
-            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-cobalt">
-              03 / Intended audience
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Who it is for.
+            <h2 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
+              Who it is <span className="text-cobalt-700">for.</span>
             </h2>
-          </div>
 
-          <div className="flex flex-col justify-center">
-            <p className="text-lg leading-8 text-muted">
+            <p className="mt-6 max-w-4xl text-lg leading-8 text-[#3f4557] sm:text-xl sm:leading-9">
               {project.audience}
             </p>
+          </div>
 
-            {!project.repository && (
-              <div className="mt-8 rounded-2xl border border-line bg-canvas p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cobalt">
-                  Public destination
+          {/* Bottom strip: action or status */}
+          <div className="flex flex-col gap-4 border-t border-line bg-night px-8 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-12 lg:px-16">
+            {project.repository ? (
+              <>
+                <p className="text-sm text-white/75">
+                  The source code is public. Read it, follow along, or contribute.
                 </p>
-
-                <p className="mt-3 text-sm leading-7 text-muted">
+                <a
+                  href={project.repository}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-ink transition-colors hover:bg-lime/90"
+                >
+                  Explore the repository
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-white/75">
                   A public repository, demo, or documentation link has not
                   been supplied for this project.
                 </p>
-              </div>
-            )}
-
-            {project.repository && (
-              <a
-                href={project.repository}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-cobalt transition-colors hover:text-ink"
-              >
-                Explore the source repository
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/80">
+                  <span className="h-2 w-2 rounded-full bg-lime" />
+                  Not yet available
+                </span>
+              </>
             )}
           </div>
         </div>

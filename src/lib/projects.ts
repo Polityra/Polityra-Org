@@ -8,51 +8,61 @@ export type Project = {
   audience: string;
   focusAreas: string[];
   repository?: string;
+  website?: string;
   logo?: string;
   note: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "atlas-polityra",
+    slug: "polityra-atlas",
     name: "Polityra Atlas",
+    seoTitle: "Polityra Atlas: Open-Source Research & Strategic Intelligence",
     category: "Research & strategic intelligence",
     description:
-      "Open Polityra is an open-source geopolitical research and strategic-intelligence project for analyzing complex developments, exploring scenarios, and organizing sources.",
+      "An open-source platform for source-grounded analysis of geopolitical and global developments using public data, with scenario comparison, risk analysis, and human review built in.",
     fullDescription:
-      "Polityra Atlas is an independent research and strategic-intelligence project. Its aim is to support thoughtful analysis of complex developments through research, source management, and scenario work.",
+      "Polityra Atlas is an independent, community-built research and strategic-intelligence platform. It brings together public, lawfully usable data to study economics, geopolitics, security, energy, and resilience. Every material claim should trace back to a source, every model output requires human review, and methods and limitations stay inspectable. It runs on open-weight AI models and does not depend on a single vendor.",
     audience:
-      "People working with research, analysis, and complex questions across geopolitical, economic, security, and resilience topics.",
+      "Researchers, analysts, developers, and public-interest technologists who want transparent, source-grounded analysis of geopolitical, economic, security, and infrastructure questions, and who want to help build it.",
     focusAreas: [
-      "Research and intelligence",
-      "Geopolitical and economic analysis",
-      "Security and resilience",
-      "Scenario analysis and forecasting",
-      "Reports and source management",
+      "Source-grounded geopolitical and economic analysis",
+      "Scenario comparison instead of single predictions",
+      "Risk analysis for security, energy, and critical infrastructure",
+      "News and data ingestion with source provenance",
+      "Human review of every AI-generated output",
+      "Model evaluation against historical data and bias checks",
     ],
-    repository: "https://github.com/Polityra/Polityra-atlas",
+    repository: "https://github.com/Polityra/Polityra-Atlas",
+    website: "https://atlas.polityra.org",
+    logo: "/images/projects/atlas-logo.png",
     note:
-      "These areas describe the project's scope; they are not a claim that every capability is currently implemented.",
+      "Atlas is an early-stage, independent project and not an official government system. Features, datasets, and methods may be incomplete or experimental, and prototype outputs should not be the sole basis for financial, policy, security, or operational decisions.",
   },
   {
     slug: "polityra-studio",
     name: "Polityra Studio",
+    seoTitle: "Polityra Studio: Open-Source AI Website Builder",
     category: "AI-assisted website creation",
     description:
-      "An open-source project exploring AI-assisted website creation and content management while keeping users in control of their sites and infrastructure.",
+      "An open-source AI website builder that turns natural-language prompts into editable websites, which you refine with AI and export as source code you own.",
     fullDescription:
-      "Polityra Studio aims to make website creation and management easier through AI-assisted workflows. The project is intended to give people control over their websites and the infrastructure behind them.",
+      "Polityra Studio turns natural-language prompts into real, editable websites. You describe what you need, the AI helps create a complete website project, and you keep refining it through live preview, follow-up prompts, and direct editing. The result is a project you own: the source code can be exported and kept running outside the platform.",
     audience:
-      "People who want to create and manage websites with AI assistance while retaining control of their content and infrastructure.",
+      "People and teams who want to create and manage websites with AI assistance while keeping ownership of their code, content, and infrastructure.",
     focusAreas: [
-      "AI-assisted website creation and content workflows",
-      "A Next.js web application",
-      "A Node.js and Express API",
-      "A MySQL backend and shared UI components",
-      "Local AI development and desktop application support",
+      "Prompt-to-website generation with AI-assisted editing",
+      "Live preview and project versioning",
+      "Source code export, so you own the result",
+      "Configurable AI providers, including local models",
+      "Next.js, React, Express, and TypeScript",
+      "MySQL and SQLite support, plus an Electron desktop app",
     ],
+    repository: "https://github.com/Polityra/Polityra-Studio",
+    website: "https://studio.polityra.org",
+    logo: "/images/projects/studio-logo.png",
     note:
-      "These items describe the project's intended direction, not a guarantee of current feature availability. The public repository is available; no demo or documentation destination has been supplied.",
+      "Studio is under active development. The areas listed describe the project's scope and direction, not a guarantee that every capability is available in the current version.",
   },
 ];
 
