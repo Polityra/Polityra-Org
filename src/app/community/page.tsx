@@ -171,20 +171,16 @@ function NextStep() {
               </h2>
 
               <p className="mt-5 text-sm leading-7 text-white/65">
-                Open Polityra has a public repository where you can explore the
-                project and its current contribution guidance. For Polityra
-                CMS, a public repository or community destination has not been
-                supplied.
+                Polityra Atlas and Polityra Studio each have a public repository
+                with their own contribution guidance.
               </p>
             </div>
 
             <a
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-7 text-sm font-semibold text-ink transition-colors hover:bg-lime/90"
-              href="https://github.com/Polityra/Open-Polityra"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/contribute"
             >
-              Visit Open Polityra on GitHub
+              Read the contribution guide
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

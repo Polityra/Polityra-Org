@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -167,8 +168,8 @@ function HeroPreview() {
       <div className="overflow-hidden rounded-[24px] border border-line bg-surface/90 p-4 shadow-[0_30px_100px_rgba(20,40,60,0.12)] backdrop-blur-xl sm:rounded-[30px] sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cobalt text-white">
-              <Compass className="h-5 w-5" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl text-white">
+              <Image src={"/logo.png"} alt="Logo" width={50} height={50}/>
             </div>
 
             <div>

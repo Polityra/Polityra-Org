@@ -10,7 +10,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-
+import Image from "next/image";
 import {
   Container,
   PageShell,
@@ -269,8 +269,8 @@ function Organization() {
           {/* Umbrella diagram */}
           <div>
             <div className="flex items-center gap-3 rounded-2xl bg-night p-5 text-white">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-cobalt">
-                <Compass className="size-5" />
+              <div className="flex size-10 items-center justify-center rounded-xl">
+              <Image src={"/logo.png"} alt="Logo" width={50} height={50}/>
               </div>
               <div>
                 <p className="text-sm font-semibold tracking-tight">

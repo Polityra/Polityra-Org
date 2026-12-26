@@ -10,7 +10,7 @@ export function Footer() {
           <div>
             <Logo tone="dark" />
             <p className="mt-5 max-w-[16rem] text-sm leading-6 text-white/60">
-              Build it. Own it. An open-source community for turning ideas into real, editable websites.
+              Open technology. Built for everyone. An independent home for open-source projects.
             </p>
           </div>
 
