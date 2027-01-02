@@ -1,32 +1,38 @@
+import type { Metadata } from "next";
 import { Cloud, Cpu, GraduationCap, Server } from "lucide-react";
 import { Article, CardSection, Cta, PageHero } from "@/components/content/blocks";
-import { file, links } from "@/lib/links";
+import { localizedSections } from "@/lib/i18n/content";
+import { getLocale, getTexts } from "@/lib/i18n/server";
+import { localizedHref } from "@/lib/i18n/routes";
+import { links } from "@/lib/links";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Donate and sponsor",
-  description: "Polityra Atlas does not accept money. See how to support it with compute, credits, hosting, or expertise.",
-  path: "/donate",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Donate and sponsor",
+    description: "Polityra Atlas does not accept money. See how to support it with compute, credits, hosting, or expertise.",
+    path: "/donate",
+  });
+}
 
-export default function DonatePage() {
+export default async function DonatePage() {
+  const t = await getTexts();
+  const locale = await getLocale();
+  const hero = t.pages.donate.hero;
+  const needs = t.pages.donate.needs;
+  const finalCta = t.pages.donate.finalCta;
+  const needsIcons = [Cloud, Cpu, Server, GraduationCap];
+
   return (
     <>
-      <PageHero title="Support the work." accent="Not with money, yet." description="We do not currently collect monetary donations. Polityra Atlas is unfunded and welcomes in-kind support." action={{ label: "Offer support", href: links.atlasEmail }} />
-      <Article
-        sections={[
-          { id: "money", title: "No financial donations", text: ["Polityra Atlas has no legal entity, so it does not accept monetary donations. Please do not send funds to anyone claiming to collect money for it. This page will change if that does."] },
-          { id: "independence", title: "Support does not buy influence", text: ["Sponsors have no say over analysis outputs, source selection, evaluation results, or conclusions, and get no early or exclusive access."] },
-          { id: "offer", title: "How to offer support", text: ["Tell us what you can provide, any limits or terms, and how you would like to be credited."], links: [{ label: "Full sponsor information", href: file(links.atlas, "SPONSORS.md") }] },
-        ]}
+      <PageHero title={hero.title} accent={hero.accent} description={hero.description} action={{ label: hero.action, href: links.atlasEmail }} />
+      <Article sections={localizedSections(t.pages.donate.sections, locale)} onThisPage={t.shared.onThisPage} />
+      <CardSection
+        eyebrow={needs.eyebrow}
+        title={needs.title}
+        cards={needs.cards.map((card, i) => ({ icon: needsIcons[i], title: card.title, text: card.text }))}
       />
-      <CardSection eyebrow="What Atlas needs" title="In-kind support." cards={[
-        { icon: Cloud, title: "Model access", text: "Inference credits or API access for open-weight models." },
-        { icon: Cpu, title: "GPU compute", text: "For evaluation, backtesting, and benchmarking." },
-        { icon: Server, title: "Hosting", text: "A small environment for demo, staging, and CI." },
-        { icon: GraduationCap, title: "Expertise", text: "Advice on inference, deployment, and evaluation." },
-      ]} />
-      <Cta title="Contributing time counts." text="You do not need a budget to make a difference." href="/community" label="Ways to contribute" />
+      <Cta title={finalCta.title} text={finalCta.text} href={localizedHref("/community", locale)} label={finalCta.label} />
     </>
   );
 }

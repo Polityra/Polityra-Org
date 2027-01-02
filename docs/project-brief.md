@@ -415,6 +415,8 @@ Implement where supported by the existing stack:
 -   Appropriate X/Twitter metadata
 -   Sitemap
 -   `robots.txt`
+-   Locale-prefixed canonical URLs with `hreflang` alternates for every
+    supported language (see section 15)
 -   Favicon and web app icons
 -   Organization structured data using only verified details
 -   Descriptive image alt text
@@ -505,3 +507,35 @@ from its display name. Keep the organization and website JSON-LD aligned
 with verified site information; add software structured data only for a
 project with a verified public source repository. Search rankings cannot
 be guaranteed by on-site changes alone.
+
+## 15. Multilingual support (English and Finnish)
+
+The website is bilingual. Supported languages are defined in
+`src/lib/i18n/config.ts` (`en` and `fi`, English default).
+
+Requirements:
+
+-   Every page must live at a locale-prefixed URL right after the
+    domain: `polityra.org/en/about` and `polityra.org/fi/about`. The
+    locale is the first path segment; route slugs are never translated.
+-   Unprefixed URLs must redirect to the locale-prefixed version using
+    the `lang` cookie, then `Accept-Language`, then the default
+    language. This behavior lives in `src/proxy.ts`.
+-   All user-visible page text must come from the translation
+    dictionaries `src/texts/en.json` and `src/texts/fi.json`. Do not
+    hardcode page copy inside page components.
+-   Both dictionary files must keep an identical key shape. The
+    TypeScript `Texts` type is derived from the English file, so a
+    mismatch fails the type check and the build.
+-   Internal links must go through `localizedHref` from
+    `src/lib/i18n/routes.ts` so they stay in the visitor's language.
+    External URLs, anchors, and asset paths pass through unchanged.
+-   Metadata must use `pageMetadata`, which selects titles and
+    descriptions from the served language and emits canonical plus
+    hreflang alternates (`en`, `fi`, and `x-default` pointing to
+    English).
+-   The sitemap must list every page once per language with hreflang
+    alternates.
+-   When adding a page, add its texts to both dictionaries in one
+    change and verify both language versions render correctly before
+    considering the work done.

@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Info, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Info } from "lucide-react";
 import { Container, SectionHeading } from "@/components/marketing/primitives";
 import { cn } from "@/lib/utils/cn";
 
@@ -65,7 +65,8 @@ export function PageHero({
 }
 
 export type Card = {
-  icon: LucideIcon;
+  /** A drawing from marks.tsx (lucide icons also still work). */
+  icon: ComponentType<{ className?: string }>;
   title: string;
   text: string;
   href?: string;
@@ -89,23 +90,15 @@ export function CardSection({
     <section className={cn("py-20 sm:py-24", surface && "border-y border-line bg-surface")}>
       <Container>
         <SectionHeading eyebrow={eyebrow} title={title} description={description} />
-        <div
+        <ul
           className={cn(
-            "mt-12 grid gap-4 sm:grid-cols-2",
+            "mt-12 grid gap-x-10 border-t border-line sm:grid-cols-2",
             cards.length % 3 === 0 && "lg:grid-cols-3",
           )}
         >
           {cards.map(({ icon: Icon, title, text, href, link }) => (
-            <article
-              key={title}
-              className={cn(
-                "flex flex-col rounded-3xl border border-line p-7 transition-colors hover:border-cobalt-200 sm:p-8",
-                surface ? "bg-canvas" : "bg-surface",
-              )}
-            >
-              <div className="flex size-11 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt">
-                <Icon className="size-5" />
-              </div>
+            <li key={title} className="flex flex-col border-b border-line py-9">
+              <Icon className="h-7 w-9 [stroke-width:1.75]" />
               <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{title}</h3>
               <p className="mt-3 text-sm leading-7 text-body">{text}</p>
               {href && (
@@ -119,9 +112,9 @@ export function CardSection({
                   </SmartLink>
                 </div>
               )}
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
@@ -137,14 +130,22 @@ export type DocSection = {
 };
 
 /** Long-form layout: sticky table of contents beside numbered sections. */
-export function Article({ sections, notice }: { sections: DocSection[]; notice?: string }) {
+export function Article({
+  sections,
+  notice,
+  onThisPage = "On this page",
+}: {
+  sections: DocSection[];
+  notice?: string;
+  onThisPage?: string;
+}) {
   return (
     <section className="border-t border-line bg-surface py-16 sm:py-24">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-          <nav aria-label="On this page" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
+          <nav aria-label={onThisPage} className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cobalt-700">
-              On this page
+              {onThisPage}
             </p>
             <div className="mt-4 border-l border-line">
               {sections.map((s) => (

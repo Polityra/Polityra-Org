@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navigation/universal/navbar";
 import { Footer } from "@/components/navigation/universal/footer";
+import { LocaleProvider } from "@/lib/i18n/provider";
+import { getLocale } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/texts";
 import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -14,7 +17,17 @@ export const metadata: Metadata = {
     "Polityra is an independent open-source organization building projects for geopolitical research, strategic analysis, AI-assisted websites, and accessible technology.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * The locale is request-bound (URL prefix, cookie + Accept-Language), so
+ * every route in this app renders per-request. Allow these routes to
+ * render dynamically instead of insisting on instant/static prerenders.
+ */
+export const instant = false;
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale = await getLocale();
+  const texts = getDictionary(locale);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -35,14 +48,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         url: siteUrl,
         description: metadata.description,
         publisher: { "@id": `${siteUrl}/#organization` },
-        inLanguage: "en",
+        inLanguage: locale,
       },
     ],
   };
 
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang={locale} data-scroll-behavior="smooth">
       <body>
+        <LocaleProvider locale={locale} texts={texts}>
         {/* Persistent shell: the navbar and footer live in the root layout so
             they stay mounted and never flash while pages stream in. The
             navbar's async auth check is wrapped in its own <Suspense>
@@ -54,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
         </div>
+        </LocaleProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
