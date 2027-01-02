@@ -1,0 +1,1622 @@
+{
+  "nav": {
+    "mainLabel": "Päävalikko",
+    "mobileLabel": "Mobiilivalikko",
+    "openMenu": "Avaa valikko",
+    "closeMenu": "Sulje valikko",
+    "homeAria": "Polityra, etusivu",
+    "languageLabel": "Kieli",
+    "getStarted": "Aloita",
+    "github": "GitHub",
+    "menus": [
+      {
+        "label": "Tuote",
+        "links": [
+          {
+            "label": "Tietoja",
+            "href": "/about",
+            "description": "Tietoja Polityrasta"
+          },
+          {
+            "label": "Projektit",
+            "href": "/projects",
+            "description": "Projektimme"
+          },
+          {
+            "label": "Tiekartta",
+            "href": "/roadmap",
+            "description": "Minne projektit ovat menossa"
+          }
+        ]
+      },
+      {
+        "label": "Ratkaisut",
+        "links": [
+          {
+            "label": "Yhteisö",
+            "href": "/community",
+            "description": "Keinoja osallistua"
+          },
+          {
+            "label": "Osallistu",
+            "href": "/contribute",
+            "description": "Ideasta pull requestiin"
+          },
+          {
+            "label": "Periaatteet",
+            "href": "/principles",
+            "description": "Meidän periaatteemme"
+          },
+          {
+            "label": "Hallinto",
+            "href": "/governance",
+            "description": "Miten päätöksiä tehdään"
+          }
+        ]
+      },
+      {
+        "label": "Resurssit",
+        "links": [
+          {
+            "label": "Dokumentaatio",
+            "href": "/docs",
+            "description": "Asennus ja arkkitehtuuri"
+          },
+          {
+            "label": "Tuki",
+            "href": "/support",
+            "description": "Näin saat apua"
+          },
+          {
+            "label": "Lahjoita",
+            "href": "/donate",
+            "description": "Tue työtä"
+          },
+          {
+            "label": "Yhteystiedot",
+            "href": "/contact",
+            "description": "Ota yhteyttä tiimiin"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Avointa teknologiaa. Rakennettu kaikille. Riippumaton koti avoimen lähdekoodin projekteille.",
+    "copyright": "© 2026 Polityra · Julkaistu Apache License 2.0 -lisenssillä",
+    "columns": [
+      {
+        "title": "Organisaatio",
+        "links": [
+          {
+            "label": "Tietoja",
+            "href": "/about"
+          },
+          {
+            "label": "Projektit",
+            "href": "/projects"
+          },
+          {
+            "label": "Tiekartta",
+            "href": "/roadmap"
+          },
+          {
+            "label": "Brändi",
+            "href": "/brand"
+          }
+        ]
+      },
+      {
+        "title": "Yhteisö",
+        "links": [
+          {
+            "label": "Yhteisö",
+            "href": "/community"
+          },
+          {
+            "label": "Osallistu",
+            "href": "/contribute"
+          },
+          {
+            "label": "Periaatteet",
+            "href": "/principles"
+          },
+          {
+            "label": "Hallinto",
+            "href": "/governance"
+          },
+          {
+            "label": "Käyttäytymissäännöt",
+            "href": "/code-of-conduct"
+          }
+        ]
+      },
+      {
+        "title": "Resurssit",
+        "links": [
+          {
+            "label": "Dokumentaatio",
+            "href": "/docs"
+          },
+          {
+            "label": "Tuki",
+            "href": "/support"
+          },
+          {
+            "label": "Lahjoita",
+            "href": "/donate"
+          },
+          {
+            "label": "Yhteystiedot",
+            "href": "/contact"
+          },
+          {
+            "label": "UKK",
+            "href": "/faq"
+          }
+        ]
+      },
+      {
+        "title": "Luottamus",
+        "links": [
+          {
+            "label": "Tietoturva",
+            "href": "/security"
+          },
+          {
+            "label": "Saavutettavuus",
+            "href": "/accessibility"
+          },
+          {
+            "label": "Lisenssit",
+            "href": "/license"
+          }
+        ]
+      },
+      {
+        "title": "Lakiasiat",
+        "links": [
+          {
+            "label": "Käyttöehdot",
+            "href": "/terms"
+          },
+          {
+            "label": "Tietosuoja",
+            "href": "/privacy"
+          },
+          {
+            "label": "Evästeet",
+            "href": "/cookies"
+          }
+        ]
+      }
+    ]
+  },
+  "seo": {
+    "/": {
+      "title": "Polityra — avointa lähdekoodia tutkimuksen ja tekniikan projekteihin",
+      "description": "Polityra on riippumaton avoimen lähdekoodin organisaatio, joka rakentaa projekteja geopoliittiseen tutkimukseen, strategiseen analyysiin, tekoälyavusteisiin verkkosivustoihin ja saavutettavaan teknologiaan."
+    },
+    "/about": {
+      "title": "Tietoja",
+      "description": "Lue Polityrasta, riippumattomasta avoimen lähdekoodin organisaatiosta, joka rakentaa hyödyllistä teknologiaa ja tietoa kaikille."
+    },
+    "/projects": {
+      "title": "Projektit",
+      "description": "Tutustu Polityran riippumattomiin avoimen lähdekoodin projekteihin, kuten Polityra Atlakseen tutkimukseen ja Polityra Studioon verkkosivustojen rakentamiseen."
+    },
+    "/roadmap": {
+      "title": "Tiekartta",
+      "description": "Minne Polityran projektit ovat menossa."
+    },
+    "/community": {
+      "title": "Tule mukaan",
+      "description": "Löydä tapoja osallistua Polityran projekteihin kehityksen, tutkimuksen, muotoilun, dokumentaation, testauksen ja yhteisön tuen kautta."
+    },
+    "/contribute": {
+      "title": "Ohjeet avustajille",
+      "description": "Miten tehdä muutos Polityran projektiin."
+    },
+    "/principles": {
+      "title": "Periaatteet",
+      "description": "Lue Polityran avoimen lähdekoodin työn periaatteista saavutettavuudesta ja yhteistyöstä tietoturvaan ja vastuulliseen innovaatioon."
+    },
+    "/governance": {
+      "title": "Hallinto",
+      "description": "Miten päätöksiä tehdään Polityran projekteissa."
+    },
+    "/docs": {
+      "title": "Dokumentaatio",
+      "description": "Asennusoppaat ja arkkitehtuurimuistiinpanot Polityra Atlasille ja Polityra Studiolle."
+    },
+    "/support": {
+      "title": "Tuki",
+      "description": "Näin saat apua Polityran projekteihin: kysymykset, bugit, tietoturvaraportit ja yhteystiedot."
+    },
+    "/donate": {
+      "title": "Lahjoita ja tue",
+      "description": "Polityra Atlas ei vastaanota rahaa. Katso, miten voit tukea sitä laskennalla, krediteillä, hostingilla tai asiantuntemuksella."
+    },
+    "/contact": {
+      "title": "Yhteystiedot",
+      "description": "Löydä varmistetut julkiset tavat ottaa yhteyttä Polityraan ja sen avoimen lähdekoodin projekteihin."
+    },
+    "/faq": {
+      "title": "UKK",
+      "description": "Usein kysyttyä Polityrasta ja sen avoimen lähdekoodin projekteista."
+    },
+    "/code-of-conduct": {
+      "title": "Käyttäytymissäännöt",
+      "description": "Odotukset osallistumiselle Polityran projekteissa."
+    },
+    "/security": {
+      "title": "Tietoturva",
+      "description": "Miten raportoida haavoittuvuus Polityran projekteissa."
+    },
+    "/license": {
+      "title": "Lisenssit",
+      "description": "Polityran koodin, sisällön ja brändin lisenssit."
+    },
+    "/brand": {
+      "title": "Brändi",
+      "description": "Polityran logot, värit ja nimeäminen."
+    },
+    "/accessibility": {
+      "title": "Saavutettavuus",
+      "description": "Lähestymistapamme saavutettavaan Polityra-verkkosivustoon."
+    },
+    "/terms": {
+      "title": "Käyttöehdot",
+      "description": "Ehdot Polityra-verkkosivuston käyttöön."
+    },
+    "/privacy": {
+      "title": "Tietosuojakäytäntö",
+      "description": "Miten Polityra-verkkosivusto käsittelee tietoja."
+    },
+    "/cookies": {
+      "title": "Evästekäytäntö",
+      "description": "Miten Polityra-verkkosivusto käyttää evästeitä."
+    },
+    "description": "Polityra on riippumaton avoimen lähdekoodin organisaatio, joka kehittää projekteja geopoliittisen tutkimuksen, strategisen analyysin, tekoälyavusteisen verkkosivustokehityksen ja saavutettavan teknologian parissa."
+  },
+  "shared": {
+    "onThisPage": "Tällä sivulla",
+    "draftNotice": "Luonnos arvioitavaksi. Polityran ylläpitäjät eivät ole vielä hyväksyneet tätä tekstiä, eikä se ole lopullinen käytäntö.",
+    "exploreProjects": "Tutustu projekteihin",
+    "getInvolved": "Tule mukaan",
+    "ourPrinciples": "Meidän periaatteemme",
+    "meetTheProjects": "Tutustu projekteihin",
+    "allProjects": "Kaikki projektit",
+    "waysToContribute": "Osallistumistavat",
+    "contributionGuide": "Osallistumisopas",
+    "howToSupport": "Näin voit tukea",
+    "readFaq": "Lue UKK"
+  },
+  "project": {
+    "labels": {
+      "viewSource": "Katso lähdekoodi GitHubissa",
+      "inDevelopment": "Kehityksen alla",
+      "more": "+{count} lisää",
+      "repoAria": "{name} GitHub-koodivarasto",
+      "focusAria": "Projektin painopiste"
+    },
+    "metaTitle": "{name} — avoimen lähdekoodin projekti",
+    "items": {
+      "polityra-atlas": {
+        "seoTitle": "Polityra Atlas – avoimen lähdekoodin alusta tutkimukseen ja strategiseen analyysiin",
+        "category": "Tutkimus ja strateginen tiedustelu",
+        "description": "Avoimen lähdekoodin alusta lähteisiin perustuvalle geopoliittisten ja globaalien ilmiöiden analyysille. Hyödyntää julkista dataa, skenaariovertailua, riskianalyysiä ja ihmisen tekemää arviointia.",
+        "fullDescription": "Polityra Atlas on riippumaton, yhteisölähtöisesti kehitettävä tutkimus- ja strategisen analyysin alusta. Se kokoaa julkisia ja laillisesti käytettävissä olevia tietolähteitä talouden, geopolitiikan, turvallisuuden, energian ja yhteiskunnan kriisinkestävyyden tarkasteluun. Keskeiset väitteet tulee voida jäljittää alkuperäisiin lähteisiin, ja tekoälyn tuottamat tulokset edellyttävät ihmisen tekemää arviointia. Menetelmät ja rajoitukset pidetään avoimesti tarkasteltavina. Alusta tukee avoimia tekoälymalleja eikä ole sidottu yksittäiseen palveluntarjoajaan.",
+        "audience": "Tutkijoille, analyytikoille ja kehittäjille sekä yhteiskunnallisen teknologian parissa työskenteleville, jotka tarvitsevat läpinäkyvää ja lähteisiin perustuvaa analyysiä geopoliittisista, taloudellisista, turvallisuuteen liittyvistä ja infrastruktuurin kysymyksistä ja haluavat osallistua alustan kehittämiseen.",
+        "focusAreas": [
+          "Lähteisiin perustuva geopoliittinen ja taloudellinen analyysi",
+          "Skenaariovertailu yhden ennusteen sijaan",
+          "Riskianalyysi turvallisuudelle, energialle ja kriittiselle infrastruktuurille",
+          "Uutisten ja datan kerääminen sekä lähteiden alkuperän dokumentointi",
+          "Ihmisen tarkastus jokaiselle tekoälyn tuottamalle tulokselle",
+          "Mallien arviointi historialliseen dataan ja harhatarkistuksiin nähden"
+        ],
+        "note": "Atlas on varhaisessa vaiheessa oleva riippumaton projekti, ei virallinen hallintojärjestelmä. Ominaisuudet, aineistot ja menetelmät voivat olla puutteellisia tai kokeellisia, eikä prototyyppituotosten pidä olla ainoa peruste taloudellisille, poliittisille, turvallisuus- tai operaatiopäätöksille."
+      },
+      "polityra-studio": {
+        "seoTitle": "Polityra Studio: avoimen lähdekoodin tekoälyavusteinen verkkosivustorakentaja",
+        "category": "Tekoälyavusteinen verkkosivustojen luonti",
+        "description": "Avoimen lähdekoodin tekoälyavusteinen verkkosivustorakentaja, joka muuntaa luonnollisen kielen kehotteet muokattaviksi verkkosivustoiksi, joita hiotaan tekoälyn avulla ja viedään omana lähdekoodina.",
+        "fullDescription": "Polityra Studio muuntaa luonnollisella kielellä kirjoitetut kehotteet muokattaviksi verkkosivustoiksi. Kuvaile tarvitsemasi sivusto, niin tekoäly auttaa luomaan verkkosivustoprojektin. Voit jatkokehittää sitä reaaliaikaisen esikatselun, lisäkehotteiden ja suorien muokkausten avulla. Projekti ja sen lähdekoodi pysyvät hallinnassasi, ja voit viedä koodin sekä ylläpitää sivustoa myös alustan ulkopuolella.",
+        "audience": "Yksityishenkilöille ja tiimeille, jotka haluavat luoda ja ylläpitää verkkosivustoja tekoälyn avulla säilyttäen omistajuuden lähdekoodiin, sisältöön ja infrastruktuuriin.",
+        "focusAreas": [
+          "Kehotteesta verkkosivustoksi -generointi tekoälyavusteisella muokkauksella",
+          "Live-esikatselu ja projektin versionhallinta",
+          "Lähdekoodin vienti, jolloin tulos on sinun",
+          "Konfiguroitavat tekoälytoimittajat, mukaan lukien paikalliset mallit",
+          "Next.js, React, Express ja TypeScript",
+          "MySQL- ja SQLite-tuki sekä Electron-työpöytäsovellus"
+        ],
+        "note": "Studio on aktiivisen kehityksen alla. Luetellut alueet kuvaavat projektin laajuutta ja suuntaa, eivät takeetta siitä, että jokainen ominaisuus on saatavilla nykyversiossa."
+      }
+    }
+  },
+  "doc": {
+    "metaTitle": "{name} -dokumentaatio",
+    "items": {
+      "polityra-atlas": {
+        "name": "Polityra Atlas",
+        "summary": "Asenna tutkimusalusta paikallisesti ja opi, miten sen osat sopivat yhteen.",
+        "sections": [
+          {
+            "id": "status",
+            "title": "Ennen kuin aloitat",
+            "text": [
+              "Atlas on varhaisessa vaiheessa. Ominaisuudet, aineistot ja menetelmät voivat olla puutteellisia tai kokeellisia. Älä nojaa pelkkään prototyyppituotokseen taloudellisissa, poliittisissa, turvallisuus- tai operaatiopäätöksissä."
+            ]
+          },
+          {
+            "id": "requirements",
+            "title": "Vaatimukset",
+            "list": [
+              "Git",
+              "Node.js 22 tai uudempi",
+              "pnpm, vastaten juuren packageManager-versiota",
+              "Python 3.11 tai uudempi analyysipalvelulle",
+              "Rust stable ja Cargo Rust-palvelun rakentamiseen",
+              "PostgreSQL 16 tai uudempi tai Docker Compose hakemistosta infra/",
+              "Ollama paikallisille tekoälymalleille"
+            ]
+          },
+          {
+            "id": "install",
+            "title": "Asennus",
+            "text": [
+              "Kloonaa koodivarasto, asenna riippuvuudet ja luo ympäristötiedostosi."
+            ],
+            "code": "git clone https://github.com/Polityra/Polityra-Atlas.git\ncd Polityra-Atlas\ncorepack enable\npnpm install\ncp .env.example .env"
+          },
+          {
+            "id": "configure",
+            "title": "Määritä ja käynnistä",
+            "text": [
+              "Aseta vahvat arvot JWT_SECRET-, CRON_SECRET- ja INTERNAL_SERVICE_TOKEN-muuttujille ja valmistele tietokanta, Python-työntekijä ja malli README-tiedoston kuvauksen mukaisesti. Käynnistä sitten kehityspalvelut."
+            ],
+            "code": "pnpm dev",
+            "links": [
+              {
+                "label": "Täydellinen asennusopas",
+                "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/README.md"
+              }
+            ]
+          },
+          {
+            "id": "architecture",
+            "title": "Arkkitehtuuri",
+            "list": [
+              "apps/web: Next.js-hallintapaneeli, raportit ja ihmisen tarkastus",
+              "apps/api: Express-taustapalvelimen rajapinta",
+              "services/analysis-worker: Python-poiminta ja analyysi",
+              "services/rust: kestävä jono- ja datankeruutyöntekijä",
+              "packages: jaetut sopimukset, API-asiakas, käyttöliittymä ja tietokanta"
+            ]
+          }
+        ]
+      },
+      "polityra-studio": {
+        "name": "Polityra Studio",
+        "summary": "Käynnistä tekoälyavusteinen verkkosivustorakentaja paikallisesti ja opi, miten koodi on organisoitu.",
+        "sections": [
+          {
+            "id": "status",
+            "title": "Ennen kuin aloitat",
+            "text": [
+              "Studio on aktiivisen kehityksen alla. Jotkut suunnitellut ominaisuudet, kuten tuotantohosting ja omien domainien työnkulut, voivat olla toteuttamatta kokonaan."
+            ]
+          },
+          {
+            "id": "requirements",
+            "title": "Vaatimukset",
+            "list": [
+              "Node.js 22.5 tai uudempi",
+              "npm",
+              "MySQL tai SQLite paikalliseen tilaan"
+            ]
+          },
+          {
+            "id": "install",
+            "title": "Asenna ja käynnistä",
+            "text": [
+              "Määritä ensin app/api- ja app/web-kuvausten mukaiset ympäristömuuttujat. Verkkosovellus toimii sitten portissa 3000 ja rajapinta portissa 4000."
+            ],
+            "code": "git clone https://github.com/Polityra/Polityra-Studio.git\ncd Polityra-Studio\nnpm install\nnpm run dev",
+            "links": [
+              {
+                "label": "Täydellinen asennusopas",
+                "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/README.md"
+              }
+            ]
+          },
+          {
+            "id": "architecture",
+            "title": "Arkkitehtuuri",
+            "list": [
+              "app/web: Next.js-verkkosovellus",
+              "app/api: Express-rajapinta ja pysyvyys",
+              "app/desktop: Electron-työpöytäsovelluksen käyttöliittymä",
+              "packages/component-library: jaetut verkkosivustokomponentit ja editorisilta"
+            ]
+          },
+          {
+            "id": "security",
+            "title": "Pidä salaisuudet turvassa",
+            "text": [
+              "Älä koskaan committaa .env-tiedostoja, API-avaimia, evästeitä, tokeneita tai yksityisiä avaimia."
+            ],
+            "links": [
+              {
+                "label": "Turvallisuuskäytäntö",
+                "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/SECURITY.md"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "hero": {
+        "titleLine1": "Rakennamme teknologiaa.",
+        "titleLine2": "Avaamme mahdollisuuksia.",
+        "description": "Riippumattomia projekteja, yhteinen päämäärä. Polityra kokoaa avoimen lähdekoodin tekniikan yhteen, jotta tutkimus, luominen ja digitaaliset työkalut olisivat kaikkien ulottuvilla.",
+        "preview": {
+          "tagline": "Avoimen tekniikan ekosysteemi",
+          "badge": "Riippumattomia projekteja",
+          "footerBar": "Rakentuu avoimeen yhteistyöhön.",
+          "footerRight": "Avoin lähdekoodi · Jaettu tieto",
+          "items": [
+            {
+              "title": "Tutkimus ja analyysi",
+              "description": "Tutki monimutkaisia maailmanlaajuisia ilmiöitä.",
+              "tag": "Polityra Atlas"
+            },
+            {
+              "title": "Verkkosivustojen luonti",
+              "description": "Rakenna ja kehitä verkkosivustoja tekoälyllä.",
+              "tag": "Polityra Studio"
+            },
+            {
+              "title": "Avoin teknologia",
+              "description": "Rakenna, ymmärrä ja jaa digitaalisia työkaluja.",
+              "tag": "Avoin lähdekoodi"
+            }
+          ]
+        }
+      },
+      "introduction": {
+        "eyebrow": "Tietoja Polityrasta",
+        "titleLine1": "Erilaisia projekteja.",
+        "titleLine2": "Yhteinen päämäärä.",
+        "lead": "Tekniikan tulisi olla jotain, mitä ihmiset voivat ymmärtää, käyttää ja joiden varaan he voivat rakentaa.",
+        "paragraph1": "Polityra kokoaa yhteen riippumattomia avoimen lähdekoodin projekteja. Jokainen projekti vastaa erilaiseen tarpeeseen ja kulkee omaa suuntaansa.",
+        "paragraph2": "Niitä yhdistää uskomus siitä, että ihmisten pitäisi voida ymmärtää käyttämänsä työkalut, osallistua niiden kehittämiseen ja rakentaa jaetun työn varaan.",
+        "link": "Lisää Polityrasta",
+        "points": [
+          {
+            "value": "Riippumattomuus",
+            "label": "Jokainen projekti määrittää oman suuntansa"
+          },
+          {
+            "value": "Avoimuus",
+            "label": "Julkinen koodi ja rehelliset rajaukset"
+          },
+          {
+            "value": "Yhteisöllisyys",
+            "label": "Yksi päämäärä erilaisten työkalujen takana"
+          }
+        ]
+      },
+      "projects": {
+        "eyebrow": "Projektimme",
+        "title": "Ideoista projekteja.",
+        "description": "Riippumattomia aloitteita, jotka tutkivat tekniikan eri aloja.",
+        "note": "Nämä ovat erillisiä aloitteita, joilla on erilaiset tavoitteet. Projektisivut kuvaavat niiden suunniteltua suuntaa ja linkittävät julkisiin resursseihin, jos sellaisia on."
+      },
+      "principles": {
+        "eyebrow": "Miksi avoin lähdekoodi",
+        "title": "Teknologian tulee avata uusia mahdollisuuksia.",
+        "description": "Haluamme rakentaa asioita, joita muut voivat ymmärtää ja parantaa ja joista he voivat oppia.",
+        "approachEyebrow": "Lähestymistapamme",
+        "approachTitle": "Työ, josta muut voivat oppia.",
+        "approachText": "Avoimuus tarkoittaa muutakin kuin lähdekoodin jakamista. Se edellyttää, että myös päätökset, rajoitukset ja projektien kehityssuunta ovat ymmärrettäviä.",
+        "items": [
+          {
+            "title": "Saavutettava tekniikka",
+            "text": "Hyödyllisen teknologian tulisi olla ihmisten saatavilla, ei turhien esteiden rajaama."
+          },
+          {
+            "title": "Avoin kehitys",
+            "text": "Julkinen koodi ja läpinäkyvä kehitys helpottavat projektien ymmärtämistä ja parantamista."
+          },
+          {
+            "title": "Vastuullinen kehitys",
+            "text": "Turvallisuus, yksityisyys ja rehellinen viestintä kuuluvat koko kehitysprosessiin."
+          }
+        ]
+      },
+      "howItWorks": {
+        "eyebrow": "Näin pääset alkuun",
+        "title": "Uteliaasta osallistumiseen.",
+        "description": "Kolme yksinkertaista askelta, taustasta riippumatta.",
+        "steps": [
+          {
+            "title": "Tutustu",
+            "text": "Selaa projekteja, lue niiden tavoitteet ja katso, mihin kukin on tarkoitettu.",
+            "link": "Katso projektit"
+          },
+          {
+            "title": "Ymmärrä",
+            "text": "Lue lähdekoodi ja dokumentaatio. Rajoitukset kerrotaan avoimesti.",
+            "link": "Lue koodi"
+          },
+          {
+            "title": "Osallistu",
+            "text": "Valitse jotain, joka sopii taitoihisi, ja auta viemään sitä eteenpäin.",
+            "link": "Liity mukaan"
+          }
+        ]
+      },
+      "community": {
+        "eyebrow": "Osallistuminen",
+        "title": "Panostus voi olla monenlaista.",
+        "description": "Sinun ei tarvitse olla kehittäjä voidaksesi tehdä merkityksellisen panoksen avoimeen lähdekoodiin.",
+        "join": "Liity yhteisöön",
+        "items": [
+          {
+            "title": "Kehitys",
+            "text": "Auta rakentamaan ominaisuuksia, parantamaan koodia ja ratkomaan teknisiä ongelmia."
+          },
+          {
+            "title": "Dokumentaatio",
+            "text": "Tee projekteista helpommin ymmärrettäviä selkeällä dokumentaatiolla."
+          },
+          {
+            "title": "Tutkimus ja testaus",
+            "text": "Tutki ideoita, testaa toiminnallisuutta ja ehdota parannuksia."
+          },
+          {
+            "title": "Yhteisö",
+            "text": "Jaa tietoa, keskustele ideoista ja auta muita osallistumaan."
+          }
+        ]
+      },
+      "finalCta": {
+        "eyebrow": "Tutustu. Ymmärrä. Osallistu.",
+        "title": "Parempi teknologia syntyy avoimesta yhteistyöstä.",
+        "text": "Katso, mitä Polityra rakentaa, tutustu riippumattomiin projekteihin ja löydä oma tapasi osallistua.",
+        "visitGithub": "Vieraile GitHubissa",
+        "bottom": "POLITYRA · AVOIN TEKNOLOGIA · YHTEISET MAHDOLLISUUDET"
+      }
+    },
+    "about": {
+      "hero": {
+        "titleLine1": "Avointa teknologiaa.",
+        "titleLine2": "Rakennettu kaikille.",
+        "description": "Polityra on riippumaton organisaatio, joka luo avoimen lähdekoodin projekteja, jotka tekevät hyödyllisestä tekniikasta, työkaluista ja tiedosta saavutettavampaa."
+      },
+      "purpose": {
+        "eyebrow": "01 / Tarkoituksemme",
+        "titleStart": "Rakenna asioita, joita ihmiset voivat käyttää, ymmärtää ja ",
+        "titleAccent": "kehittää edelleen.",
+        "lead": "Hyödyllisen teknologian ja tiedon tulisi olla mahdollisimman monen saatavilla.",
+        "text": "Polityra on olemassa kehittääkseen avoimia projekteja, kutsuakseen yhteistyöhön ja tehdäkseen jaetusta työstä muiden tutkittavissa ja laajennettavissa.",
+        "pillars": [
+          {
+            "title": "Kehitä avoimia projekteja",
+            "text": "Rakenna työkaluja ja tietolähteitä julkisesti."
+          },
+          {
+            "title": "Kutsu yhteistyöhön",
+            "text": "Tee muiden osallistumisesta helppoa."
+          },
+          {
+            "title": "Jaa työ",
+            "text": "Pidä tulokset tutkittavissa ja kehitettävissä."
+          }
+        ]
+      },
+      "missionVision": {
+        "eyebrow": "02 / Mitä meitä liikuttaa",
+        "title": "Yhteinen päämäärä. Kaksi ohjaavaa ajatusta.",
+        "description": "Tehtävä ja visio muokkaavat sitä, miten suhtaudumme teknologiaan, yhteistyöhön ja avoimeen kehitykseen.",
+        "missionLabel": "Tehtävä",
+        "missionTitle": "Tee hyödyllisestä teknologiasta saavutettavampaa.",
+        "missionText": "Rakenna ja tue avoimen lähdekoodin projekteja, jotka tekevät hyödyllisestä tekniikasta, työkaluista ja tiedosta saavutettavampaa kaikille.",
+        "visionLabel": "Visio",
+        "visionTitle": "Avoimempi, yhteistyöhön perustuva ekosysteemi.",
+        "visionText": "Auta luomaan ekosysteemi, jossa ihmiset voivat tutkia ideoita, käyttää tehokkaita työkaluja, osallistua kehitykseen ja rakentaa jaetun työn varaan."
+      },
+      "organization": {
+        "eyebrow": "03 / Organisaatio ja projektit",
+        "titleLine1": "Yksi yhteinen kokonaisuus.",
+        "titleLine2": "Itsenäiset projektit.",
+        "lead": "Riippumattomia projekteja, jotka yhdistää yhteinen avoimen lähdekoodin filosofia.",
+        "text": "Polityra toimii emo-organisaationa. Polityra Atlas ja Polityra Studio ovat erillisiä projekteja, joilla kummallakin on oma tarkoituksensa ja kehityssuuntansa. Ne eivät ole yhden yhteisen tuotteen ominaisuuksia.",
+        "parent": "Emoorganisaatio"
+      },
+      "finalCta": {
+        "eyebrow": "Haluatko tietää, miten työskentelemme?",
+        "title": "Periaatteemme ohjaavat jokaista projektia.",
+        "text": "Seitsemän sitoumusta muovaa sitä, miten rakennamme, viestimme ja teemme yhteistyötä tekijöiden kanssa.",
+        "link": "Lue periaatteemme"
+      }
+    },
+    "principles": {
+      "hero": {
+        "titleLine1": "Periaatteet",
+        "titleLine2": "Avoimuus käytännössä.",
+        "description": "Nämä sitoumukset muokkaavat sitä, miten Polityra lähestyy projektejaan, raportoi edistymistä ja tekee yhteistyötä tekijöiden kanssa."
+      },
+      "list": {
+        "eyebrow": "Meidän periaatteemme",
+        "title": "Perustukset sille, miten työskentelemme.",
+        "description": "Seitsemän sitoumusta, jotka ohjaavat lähestymistapaamme avoimeen lähdekoodiin ja yhteistyöhön.",
+        "navAria": "Hyppää periaatteeseen",
+        "items": [
+          {
+            "title": "Avoin lähdekoodi",
+            "text": "Kehitämme projekteja läpinäkyvästi ja kannustamme yhteisöä osallistumaan. Yhteisen työn tulosten tulee olla tarkasteltavissa ja hyödyllisiä myös alkuperäisten tekijöiden ulkopuolella."
+          },
+          {
+            "title": "Saavutettavuus",
+            "text": "Tekniikan ja tiedon tulisi olla lähellä laajaa yleisöä, ei vain niiden ihmisten, jotka jo osaavat navigoida niissä."
+          },
+          {
+            "title": "Läpinäkyvyys",
+            "text": "Kuvaa projektin toiminta selkeästi. Ole rehellinen siitä, mikä on saatavilla tänään, mikä on suunnitteilla ja mikä on vielä epävarmaa."
+          },
+          {
+            "title": "Yhteistyö",
+            "text": "Hyvä työ voi tulla kehittäjiltä, tutkijoilta, muotoilijoilta, testaajilta, kirjoittajilta ja ihmisiltä, jotka tukevat yhteisöjä."
+          },
+          {
+            "title": "Riippumattomuus",
+            "text": "Jokaisella projektilla voi olla omat tavoitteensa, identiteettinsä ja tekninen suuntansa, samalla kun ne ovat osa jaettua avoimen lähdekoodin ekosysteemiä."
+          },
+          {
+            "title": "Turvallisuus ja vastuu",
+            "text": "Ota yksityisyys, turvallisuus ja tekniikan laajemmat vaikutukset huomioon koko sen ajan kun projekteja suunnitellaan ja kehitetään."
+          },
+          {
+            "title": "Käytännöllinen innovointi",
+            "text": "Uusia ideoita kokeillaan mielekkäiden ongelmien ja hyödyllisten tulosten eteen, ei uutuuden itsensä tähden."
+          }
+        ]
+      },
+      "inPractice": {
+        "eyebrow": "Käytännössä",
+        "title": "Miten tämä näkyy arjessa.",
+        "items": [
+          {
+            "title": "Sano mikä on totta",
+            "text": "Projektisivut erottavat toisistaan sen, mikä on olemassa tänään, ja sen, mikä on suunnitteilla."
+          },
+          {
+            "title": "Pidä ovi auki",
+            "text": "Koodi, tutkimus, testaus, kirjoittaminen ja muotoilu ovat kaikki panoksia."
+          },
+          {
+            "title": "Kunnioita jokaista projektia",
+            "text": "Jokainen projekti säilyttää oman suuntansa jaettujen arvojen puitteissa."
+          }
+        ],
+        "link": "Katso projektit"
+      },
+      "finalCta": {
+        "eyebrow": "Osallistu",
+        "title": "Auta muotoilemaan sitä, mikä tulee seuraavaksi.",
+        "text": "Avoimen lähdekoodin kehitys kasvaa jaettujen ideoiden, erilaisten näkemysten ja ihmisten kautta, jotka haluavat osallistua.",
+        "link": "Osallistumistavat"
+      }
+    },
+    "community": {
+      "hero": {
+        "titleLine1": "Osallistua voi",
+        "titleLine2": "monella tapaa.",
+        "description": "Avoimet projektit hyötyvät monenlaisesta osaamisesta. Löydä tapa osallistua, joka sopii taitoihisi ja kiinnostuksiisi."
+      },
+      "paths": {
+        "eyebrow": "Osallistumistavat",
+        "title": "Erilaiset taidot. Yhteinen edistyminen.",
+        "description": "Avoimen lähdekoodin projektit hyötyvät ihmisistä, joilla on erilaiset taustat, kiinnostukset ja kokemus.",
+        "items": [
+          {
+            "title": "Ohjelmistokehitys",
+            "text": "Auta rakentamaan, parantamaan ja ylläpitämään avoimen lähdekoodin projektien koodia."
+          },
+          {
+            "title": "Tutkimus ja analyysi",
+            "text": "Auta huolellisella tutkimuksella, lähteiden arvioinnilla ja analyyttisella ajattelulla."
+          },
+          {
+            "title": "UI/UX ja visuaalinen muotoilu",
+            "text": "Paranna projektien käyttökokemusta tekemällä käyttöliittymistä selkeämpiä, helppokäyttöisempiä ja saavutettavampia."
+          },
+          {
+            "title": "Dokumentaatio ja kirjoittaminen",
+            "text": "Auta ihmisiä ymmärtämään projektin tarkoitus, käyttö ja kehitys."
+          },
+          {
+            "title": "Testaus ja laatu",
+            "text": "Löydä karkeat reunat, raportoi ongelmista ja auta projekteja tulemaan luotettavammiksi."
+          },
+          {
+            "title": "Yhteisön tuki",
+            "text": "Toivota uudet tekijät tervetulleiksi, jaa tietoa ja pidä keskustelut rakentavina."
+          }
+        ]
+      },
+      "nextStep": {
+        "eyebrow": "Käytännöllinen ensimmäinen askel",
+        "title": "Aloita projektista, joka sinua kiinnostaa.",
+        "text": "Polityra Atlasilla ja Polityra Studiolla on kummallakin julkinen koodivarasto, jossa on omat ohjeet osallistumisesta.",
+        "link": "Lue osallistumisopas"
+      }
+    },
+    "projects": {
+      "hero": {
+        "titleLine1": "Riippumattomia ideoita.",
+        "titleLine2": "Yhteinen avoimuus.",
+        "description": "Jokaisella Polityran projektilla on oma tarkoituksensa ja kehityssuuntansa. Tutustu projektien tavoitteisiin, nykyiseen työhön ja niiden taustalla oleviin ideoihin."
+      },
+      "list": {
+        "eyebrow": "Käynnissä olevat aloitteet",
+        "title": "Ideoista projekteja.",
+        "description": "Itsenäisiä projekteja teknologian eri osa-alueilta. Niitä yhdistää sitoutuminen avoimeen lähdekoodiin.",
+        "badge": "PROJEKTIA"
+      },
+      "note": {
+        "title": "Läpinäkyvyyttä projektien tilasta",
+        "text": "Projektikuvaukset erottavat toisistaan suunnitellun laajuuden ja varmistetun saatavuuden. Kunkin projektin linkeistä pääset sen julkisiin resursseihin.",
+        "link": "Osallistu"
+      }
+    },
+    "project": {
+      "viewRepository": "Näytä koodivarasto",
+      "notYetAvailable": "Julkinen kohde ei ole vielä saatavilla",
+      "overview": {
+        "eyebrow": "01 / Projektin yleiskatsaus",
+        "titleStart": "Isomman kuvan ",
+        "titleAccent": "ymmärtäminen."
+      },
+      "focus": {
+        "eyebrow": "02 / Painopistealueet",
+        "titleStart": "Mihin projekti ",
+        "titleAccent": "keskittyy.",
+        "intro": "Seuraavat alueet kuvaavat projektin laajuutta ja suunniteltua suuntaa.",
+        "disclaimer": "Nämä kohdat kuvaavat projektin painopistettä ja tarkoitettua laajuutta. Niitä ei pidä tulkita siten, että jokainen ominaisuus olisi jo toteutettu."
+      },
+      "audience": {
+        "eyebrow": "03 / Kohdeyleisö",
+        "titleStart": "Kenelle se on ",
+        "titleAccent": "tarkoitettu.",
+        "sourcePublic": "Lähdekoodi on julkinen. Lue sitä, seuraa sitä tai osallistu.",
+        "exploreRepo": "Selaa koodivarastoa",
+        "noRepo": "Tälle projektille ei ole toimitettu julkista koodivarastoa, demoa tai dokumentaatiolinkkiä.",
+        "notAvailable": "Ei vielä saatavilla"
+      },
+      "finalCta": {
+        "eyebrow": "Laajempi ekosysteemi",
+        "title": "Tutustu siihen, mitä Polityra muuten rakentaa.",
+        "text": "Tutustu muihin itsenäisiin projekteihin ja selvitä, miten voit osallistua niiden kehittämiseen.",
+        "browse": "Selaa kaikkia projekteja"
+      }
+    },
+    "contact": {
+      "hero": {
+        "titleLine1": "Yhdistä avoimen",
+        "titleLine2": "työn kautta.",
+        "description": "Polityra ei ole julkaissut yleistä yhteystietoa tai yhteystietolomaketta. Julkinen GitHub-organisaatio on varmennettu lähtökohta sen projekteiden tutkimiseen."
+      },
+      "destination": {
+        "eyebrow": "Julkinen kohde / GitHub",
+        "title": "Tutustu Polityraan GitHubissa.",
+        "text": "Selaa organisaatiota ja sen julkisia koodivarastoja. Projektikohtaisiin kysymyksiin käytä asiaa koskevaa koodivarastoa, jos sellainen on saatavilla.",
+        "button": "Vieraile GitHub-organisaatiossa"
+      },
+      "more": {
+        "title": "Etsitkö tiettyä projektia?",
+        "text": "Tutustu Polityran riippumattomiin projekteihin ja löydä niiden kuvaukset ja saatavilla olevat julkiset resurssit."
+      }
+    },
+    "faq": {
+      "hero": {
+        "title": "Kysymykset,",
+        "accent": "vastattu.",
+        "description": "Lyhyt vastaus siihen, mitä ihmiset yleensä kysyvät."
+      },
+      "items": [
+        {
+          "q": "Mikä Polityra on?",
+          "a": "Polityra on riippumaton organisaatio, joka painottaa avointa lähdekoodia ja kokoaa yhteen itsenäisiä, omiin tavoitteisiinsa keskittyviä projekteja.",
+          "link": "Tietoja Polityrasta",
+          "href": "/about"
+        },
+        {
+          "q": "Mitä projekteja on?",
+          "a": "Polityra Atlas keskittyy lähteisiin perustuvaan tutkimukseen ja analyysiin. Polityra Studio on tekoälyavusteinen verkkosivustojen rakennustyökalu.",
+          "link": "Katso projektit",
+          "href": "/projects"
+        },
+        {
+          "q": "Onko koodi ilmaista käyttää?",
+          "a": "Lähdekoodi on saatavilla Apache License 2.0 -lisenssillä. Kolmansien osapuolten palvelut, kuten tekoälypalvelut ja hosting, voivat kuitenkin olla maksullisia.",
+          "link": "Lisensointi",
+          "href": "/license"
+        },
+        {
+          "q": "Ovatko projektit tuotantokypsiä?",
+          "a": "Molemmat ovat edelleen kehitteillä. Atlas on varhaisessa vaiheessa ja Studio aktiivisen kehityksen alla, joten tarkista kunkin projektin tila ennen kuin luotat siihen.",
+          "link": "Tiekartta",
+          "href": "/roadmap"
+        },
+        {
+          "q": "Onko Atlas hallinnon palvelu?",
+          "a": "Ei. Se on riippumaton projekti, ei virallinen hallintojärjestelmä tai julkinen viranomainen.",
+          "link": "Atlas-opas",
+          "href": "/docs/polityra-atlas"
+        },
+        {
+          "q": "Voinko osallistua ilman koodaamista?",
+          "a": "Kyllä. Tutkimus, muotoilu, dokumentaatio, testaus, kääntäminen ja yhteisön tuki ovat kaikki tarpeellisia.",
+          "link": "Osallistumistavat",
+          "href": "/community"
+        },
+        {
+          "q": "Voinko lahjoittaa rahaa?",
+          "a": "Tällä hetkellä rahalahjoituksia ei oteta vastaan. Polityra Atlas voi vastaanottaa muuta kuin rahallista tukea.",
+          "link": "Näin voit tukea",
+          "href": "/donate"
+        }
+      ],
+      "finalCta": {
+        "title": "Onko sinulla vielä kysymys?",
+        "text": "Kysy yhteisöltä tai avaa keskustelu.",
+        "label": "Hae tukea"
+      }
+    },
+    "roadmap": {
+      "hero": {
+        "title": "Tiekartta.",
+        "accent": "Suuntaviivoja, ei lupauksia.",
+        "description": "Tiekartta kuvaa varhaisessa kehitysvaiheessa olevien projektien tavoitteita ja suunnitelmia. Siinä ei esitetä sitovia aikatauluja."
+      },
+      "sections": [
+        {
+          "id": "atlas-now",
+          "title": "Atlas: perustus ja ensimmäinen prototyyppi",
+          "text": [
+            "Projektin peruskäytännöt ovat paikoillaan ja ensimmäinen analyysiputki Suomen julkisen talouden tasapainosta on toteutettu. Ulkoinen arviointi ja riippumaton toistaminen odottavat vielä (tila kirjattu 4. marraskuuta 2026)."
+          ]
+        },
+        {
+          "id": "atlas-next",
+          "title": "Atlas: mitä tulee seuraavaksi",
+          "text": [
+            "Suunniteltu työ sisältää adapterin OpenAI-yhteensopiville rajapinnoille ja laajuuden kasvattamisen vasta, kun tutkimus ja arviointi osoittavat nykyisen kyvyn olevan luotettava."
+          ],
+          "links": [
+            {
+              "label": "Atlasin tiekartta",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/ROADMAP.md"
+            }
+          ]
+        },
+        {
+          "id": "studio",
+          "title": "Studio",
+          "text": [
+            "Aktiivisen kehityksen alla, ilman versioitua julkaisua. Alueet kuten tuotantohosting, omat domainit ja integraatiot voivat olla kesken."
+          ],
+          "links": [
+            {
+              "label": "Studion muutosloki",
+              "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/CHANGELOG.md"
+            }
+          ]
+        },
+        {
+          "id": "shape",
+          "title": "Auta muotoilemaan",
+          "text": [
+            "Ehdota ideoita projektin issueissa tai yhteisön chatissa."
+          ],
+          "links": [
+            {
+              "label": "Yhteisön chat",
+              "href": "https://dsc.gg/polityra"
+            }
+          ]
+        }
+      ]
+    },
+    "governance": {
+      "hero": {
+        "title": "Hallinto.",
+        "accent": "Päätökset julkisesti.",
+        "description": "Kuka vastaa mistä ja miten muutokset sovitaan."
+      },
+      "sections": [
+        {
+          "id": "structure",
+          "title": "Organisaatio ja projektit",
+          "text": [
+            "Polityra on riippumattomien projektien koti. Jokaisella projektilla on omat tavoitteensa, ylläpitäjänsä ja hallintoasiakirjansa."
+          ]
+        },
+        {
+          "id": "decisions",
+          "title": "Miten päätöksiä tehdään",
+          "text": [
+            "Merkittävistä muutoksista keskustellaan issueissa, keskusteluissa tai pull requesteissa. Projektit suosivat konsensusta. Kun se ei ole käytännöllistä, ylläpitäjät päättävät ja perustelevat miksi."
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Roolit",
+          "list": [
+            "Ylläpitäjät arvioivat muutokset, hallinnoivat julkaisuja ja valvovat käytäntöjä",
+            "Osallistujat toimittavat työtä ja liittyvät keskusteluihin",
+            "Arvioijat antavat teknistä tai tutkimuksellista palautetta"
+          ]
+        },
+        {
+          "id": "independence",
+          "title": "Riippumattomuus",
+          "text": [
+            "Projektin tuki ei osta vaikutusvaltaa sen tuloksiin, lähteisiin tai johtopäätöksiin."
+          ]
+        },
+        {
+          "id": "documents",
+          "title": "Projektiasiakirjat",
+          "links": [
+            {
+              "label": "Atlasin hallinto",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/GOVERNANCE.md"
+            },
+            {
+              "label": "Studion hallinto",
+              "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/GOVERNANCE.md"
+            }
+          ]
+        }
+      ]
+    },
+    "contribute": {
+      "hero": {
+        "title": "Osallistu.",
+        "accent": "Askel askeleelta.",
+        "description": "Ensimmäisestä ideasta hyväksyttyyn pull requestiin."
+      },
+      "sections": [
+        {
+          "id": "pick",
+          "title": "Valitse projekti",
+          "text": [
+            "Lue projektin README ja osallistumisohjeet ja tutustu sen avoimiin issueihin, ettet tee samaa työtä uudelleen."
+          ],
+          "links": [
+            {
+              "label": "Projektimme",
+              "href": "/projects"
+            }
+          ]
+        },
+        {
+          "id": "discuss",
+          "title": "Keskustele isommista muutoksista ensin",
+          "text": [
+            "Avaa issue tai keskustelu, joka kuvaa ongelman, lähestymistapasi ja riskit. Odota ylläpitäjän hyväksyntää ennen kuin käytät siihen merkittävästi aikaa."
+          ]
+        },
+        {
+          "id": "change",
+          "title": "Tee rajattu muutos",
+          "list": [
+            "Työskentele haarassa, yksi looginen muutos per pull request",
+            "Lisää tai päivitä testit ja dokumentaatio",
+            "Älä koskaan sisällytä salaisuuksia, henkilökohtaisia tietoja tai lisensoimattomia aineistoja"
+          ]
+        },
+        {
+          "id": "submit",
+          "title": "Avaa pull request",
+          "text": [
+            "Kerro mitä muuttui ja miksi, luettele tarkistukset jotka todella ajoit ja liitä kuvakaappaukset käyttöliittymämuutoksista."
+          ]
+        },
+        {
+          "id": "guides",
+          "title": "Projektioppaat",
+          "links": [
+            {
+              "label": "Atlas",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/CONTRIBUTING.md"
+            },
+            {
+              "label": "Studio",
+              "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/CONTRIBUTING.md"
+            },
+            {
+              "label": "Etkö ole koodaaja? Katso muita tapoja",
+              "href": "/community"
+            }
+          ]
+        }
+      ]
+    },
+    "docs": {
+      "hero": {
+        "title": "Dokumentaatio.",
+        "accent": "Aloita rakentaminen.",
+        "description": "Lyhyet oppaat projektien käynnistämiseen, linkit koko dokumentaatioon sen koodivarastossa."
+      },
+      "cards": {
+        "eyebrow": "Projektiohjeet",
+        "title": "Valitse projekti.",
+        "readGuide": "Lue opas",
+        "contributing": {
+          "title": "Osallistuminen",
+          "text": "Miten ehdottaa, tehdä ja lähettää muutos.",
+          "link": "Osallistumisopas"
+        },
+        "questions": {
+          "title": "Yleisimmät kysymykset",
+          "text": "Mikä Polityra on, mikä on ilmaista ja mistä saat apua.",
+          "link": "Lue UKK"
+        }
+      },
+      "finalCta": {
+        "title": "Löysitkö puutteen dokumentaatiosta?",
+        "text": "Dokumentaation korjaaminen on myös panos.",
+        "label": "Auta parantamaan niitä"
+      }
+    },
+    "docDetail": {
+      "accent": "Aloittaminen.",
+      "allDocs": "Kaikki dokumentaatio"
+    },
+    "support": {
+      "hero": {
+        "title": "Tarvitsetko apua?",
+        "accent": "Aloita tästä.",
+        "description": "Tukea tarjoavat vapaaehtoiset, joten vastausaikaa ei voida taata."
+      },
+      "getHelp": {
+        "eyebrow": "Näin saat apua",
+        "title": "Valitse oikea paikka.",
+        "cards": [
+          {
+            "title": "Yhteisön chat",
+            "text": "Nopeat kysymykset ja päivittäinen keskustelu.",
+            "link": "Liity chatiin"
+          },
+          {
+            "title": "Atlas-kysymykset",
+            "text": "Ideat, kysymykset ja ehdotukset Polityra Atlakseen liittyen.",
+            "link": "Avaa Discussions"
+          },
+          {
+            "title": "Atlas-bugit",
+            "text": "Raportoi ongelma tai pyydä ominaisuutta.",
+            "link": "Avaa issue"
+          },
+          {
+            "title": "Studio-bugit",
+            "text": "Raportoi ongelma tai pyydä ominaisuutta.",
+            "link": "Avaa issue"
+          },
+          {
+            "title": "Turvallisuus",
+            "text": "Raportoi haavoittuvuudet yksityisesti, älä koskaan julkisessa issuessa.",
+            "link": "Miten raportoida"
+          },
+          {
+            "title": "Sponsorit ja media",
+            "text": "Polityra Atlasin sponsoroinnit, kumppanuudet ja media.",
+            "link": "polityraatlas@gmail.com"
+          }
+        ]
+      },
+      "supportUs": {
+        "eyebrow": "Tue meitä",
+        "title": "Haluatko auttaa projekteja?",
+        "cards": [
+          {
+            "title": "Lahjoitukset ja aineellinen tuki",
+            "text": "Katso mitä projektit tarvitsevat ja mitä ne eivät voi vastaanottaa.",
+            "link": "Näin voit tukea"
+          },
+          {
+            "title": "Yleisimmät kysymykset",
+            "text": "Vastauksia organisaatiosta ja sen projekteista.",
+            "link": "Lue UKK"
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Tue kehitystä osaamisellasi.",
+        "text": "Koodi, tutkimus, testaus, muotoilu ja kirjoittaminen auttavat kaikki.",
+        "label": "Osallistumisopas"
+      }
+    },
+    "donate": {
+      "hero": {
+        "title": "Tue työtä.",
+        "accent": "Ei rahalla, vielä.",
+        "description": "Emme tällä hetkellä kerää rahalahjoituksia. Polityra Atlasilla ei ole erillistä rahoitusta, mutta se voi ottaa vastaan muuta kuin rahallista tukea.",
+        "action": "Tarjoa tukea"
+      },
+      "sections": [
+        {
+          "id": "money",
+          "title": "Ei rahallisia lahjoituksia",
+          "text": [
+            "Polityra Atlas ei ole erillinen oikeushenkilö, joten se ei voi vastaanottaa rahalahjoituksia. Älä lähetä rahaa kenellekään, joka väittää keräävänsä lahjoituksia sen puolesta. Päivitämme tätä sivua, jos tilanne muuttuu."
+          ]
+        },
+        {
+          "id": "independence",
+          "title": "Tuki ei anna vaikutusvaltaa",
+          "text": [
+            "Tuki ei anna vaikutusvaltaa analyysin tuloksiin, lähteiden valintaan, arviointeihin tai johtopäätöksiin. Tukijat eivät myöskään saa ennakko- tai yksinoikeutta tuloksiin."
+          ]
+        },
+        {
+          "id": "offer",
+          "title": "Miten tarjota tukea",
+          "text": [
+            "Kerro mitä voit tarjota, mahdolliset rajoitukset tai ehdot ja miten haluaisit, että tukesi mainitaan."
+          ],
+          "links": [
+            {
+              "label": "Täydelliset sponsoritiedot",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/SPONSORS.md"
+            }
+          ]
+        }
+      ],
+      "needs": {
+        "eyebrow": "Mitä Atlas tarvitsee",
+        "title": "Aineellinen tuki.",
+        "cards": [
+          {
+            "title": "Mallikäyttö",
+            "text": "Päättelykrediitit tai rajapintayhteys avoimiin tekoälymalleihin."
+          },
+          {
+            "title": "GPU-laskenta",
+            "text": "Arviointiin, jälkitestaukseen ja suorituskyvyn vertailuun."
+          },
+          {
+            "title": "Isännöinti",
+            "text": "Pieni ympäristö demoon, stagingiin ja CI:hön."
+          },
+          {
+            "title": "Asiantuntemus",
+            "text": "Neuvontaa päätelystä, käyttöönotosta ja arvioinnista."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Aikaa ja osaamista tarvitaan.",
+        "text": "Osallistuminen ei edellytä rahallista panostusta. Aika, osaaminen ja yhteistyö ovat arvokkaita tapoja tukea kehitystä.",
+        "label": "Osallistumistavat"
+      }
+    },
+    "security": {
+      "hero": {
+        "title": "Turvallisuus.",
+        "accent": "Raportoi yksityisesti.",
+        "description": "Jos löydät haavoittuvuuden, kerro ylläpitäjille ennen kuin kerrot julkisesti."
+      },
+      "sections": [
+        {
+          "id": "report",
+          "title": "Miten raportoida",
+          "text": [
+            "Käytä GitHubin yksityistä haavoittuvuusraportointia kyseisessä koodivarastossa, jos toiminto on käytössä. Muussa tapauksessa ota yksityisesti yhteyttä projektin ylläpitäjään ja pyydä turvallista tapaa toimittaa raportti. Älä julkaise mahdollisen haavoittuvuuden yksityiskohtia julkisessa issuenä."
+          ],
+          "links": [
+            {
+              "label": "Atlasin turvallisuuskäytäntö",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/SECURITY.md"
+            },
+            {
+              "label": "Studion turvallisuuskäytäntö",
+              "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/SECURITY.md"
+            }
+          ]
+        },
+        {
+          "id": "include",
+          "title": "Mitä sisällyttää",
+          "list": [
+            "Asiaankuuluva komponentti ja versio tai commit",
+            "Kuvaus siitä, mitä haavoittuvuuden hyväksikäyttö voisi mahdollistaa",
+            "Turvalliset ja vastuulliset toistamisohjeet",
+            "Ehdotettu korjaus, jos sinulla on sellainen"
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Testaa vastuullisesti",
+          "list": [
+            "Testaa vain järjestelmiä, jotka omistat tai joiden testaamiseen on lupa",
+            "Älä lue, muuta tai poista muiden ihmisten tietoja",
+            "Älä häiritse palveluja",
+            "Anna ylläpitäjille kohtuullinen aika ennen julkistamista"
+          ]
+        },
+        {
+          "id": "expect",
+          "title": "Mitä odottaa",
+          "text": [
+            "Ylläpitäjät kuittaavat ja arvioivat raportit vapaaehtoisen ajan salliessa. Vastausta tai korjaustaikaa ei taata ja maksettua bug-bountyä ei tarjota."
+          ]
+        }
+      ]
+    },
+    "accessibility": {
+      "hero": {
+        "title": "Saavutettavuus.",
+        "accent": "Kaikille.",
+        "description": "Tavoitteenamme on tehdä verkkosivustosta mahdollisimman monelle toimiva ja saavutettava."
+      },
+      "sections": [
+        {
+          "id": "built",
+          "title": "Sisäänrakennetut ominaisuudet",
+          "list": [
+            "Näkyvät näppäimistön fokustyylit",
+            "Vähennetty liike kun järjestelmä pyytää sitä",
+            "Asettelut jotka mukautuvat puhelimista työpöytiin",
+            "Otsikot ja alueet navigointiin"
+          ]
+        },
+        {
+          "id": "status",
+          "title": "Nykyinen tila",
+          "text": [
+            "Sivustolla ei ole tehty muodollista saavutettavuusauditointia, joten emme väitä sen olevan minkään tietyn standardin mukainen."
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Raportoi este",
+          "text": [
+            "Kerro mikä sivu, mitä tapahtui ja mitä selainta tai apuvälinettä käytit."
+          ],
+          "links": [
+            {
+              "label": "Avaa issue",
+              "href": "https://github.com/Polityra/Polityra-Org/issues"
+            }
+          ]
+        }
+      ]
+    },
+    "brand": {
+      "hero": {
+        "title": "Brändi.",
+        "accent": "Käytä sitä huolella.",
+        "description": "Logot ja värit Polityrasta kirjoittaessasi. Noudata mittasuhteita äläkä anna ymmärtää, että käytölläsi on Polityran hyväksyntä."
+      },
+      "logos": {
+        "eyebrow": "Logot",
+        "title": "Lataa merkit.",
+        "names": [
+          "Polityra-symboli",
+          "Polityra Atlas",
+          "Polityra Studio"
+        ],
+        "downloadAria": "Lataa logo: {name}"
+      },
+      "colors": {
+        "eyebrow": "Värit",
+        "title": "Paletti."
+      },
+      "finalCta": {
+        "title": "Nimet ja tavaramerkit.",
+        "text": "Ohjelmistolisenssi ei myönnä yleisiä oikeuksia Polityran nimeen tai logojen käyttöön.",
+        "label": "Lisensointi"
+      }
+    },
+    "codeOfConduct": {
+      "hero": {
+        "title": "Ole ystävällinen.",
+        "accent": "Ole rakentava.",
+        "description": "Tämä on yhteenveto Polityran projekteille yhteisistä käyttäytymisodotuksista. Kunkin projektin koodivarastossa julkaistut osallistumisohjeet ovat ensisijainen lähde."
+      },
+      "sections": [
+        {
+          "id": "expected",
+          "title": "Odotettu käyttäytyminen",
+          "list": [
+            "Ole kunnioittava ja harkitseva",
+            "Keskustele ideoista ja evidenssistä hyökkäämättä ihmisiin",
+            "Tee tilaa erilaisille näkemyksille",
+            "Anna tunnustusta toisten työstä ja korjaa virheet",
+            "Kunnioita yksityisyyttä"
+          ]
+        },
+        {
+          "id": "unacceptable",
+          "title": "Hyväksymätön käyttäytyminen",
+          "list": [
+            "Ahdistelu, syrjintä tai uhkailut",
+            "Toistuvat henkilökohtaisuudet",
+            "Doxxaaminen tai yksityisten viestien julkaiseminen luvatta",
+            "Tarkoituksellinen projektialueiden häirintä",
+            "Väärennettyjen lähteiden tai tulosten toimittaminen"
+          ]
+        },
+        {
+          "id": "report",
+          "title": "Raportointi",
+          "text": [
+            "Raportoi huolet yksityisesti projektin ylläpitäjille. Älä laita arkoja yksityiskohtia julkiseen issueen."
+          ]
+        },
+        {
+          "id": "full",
+          "title": "Täysimääräiset käytännöt",
+          "links": [
+            {
+              "label": "Atlas",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/CODE_OF_CONDUCT.md"
+            },
+            {
+              "label": "Studio",
+              "href": "https://github.com/Polityra/Polityra-Studio/blob/HEAD/CODE_OF_CONDUCT.md"
+            }
+          ]
+        }
+      ]
+    },
+    "license": {
+      "hero": {
+        "title": "Lisensointi.",
+        "accent": "Tiedä mitä voit käyttää uudelleen.",
+        "description": "Tämä sivu tarjoaa yleiskuvan lisensoinnista. Kunkin projektin koodivaraston lisenssitiedosto määrittää sovellettavat ehdot."
+      },
+      "sections": [
+        {
+          "id": "code",
+          "title": "Ohjelmisto",
+          "text": [
+            "Verkkosivuston, Atlasin ja Studion koodi on julkaistu Apache License 2.0 -lisenssillä. Voit käyttää, muokata ja levittää sitä jos noudatat lisenssiä, mukaan lukien vaadittujen ilmoitusten säilyttäminen."
+          ],
+          "links": [
+            {
+              "label": "Lue lisenssi",
+              "href": "https://github.com/Polityra/Polityra-Org/blob/HEAD/LICENSE"
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "title": "Dokumentaatio, data ja mallit",
+          "text": [
+            "Osa Atlas-dokumentaatiosta on tarkoitus olla CC BY 4.0 siellä missä on merkitty. Aineistot, mallipainot ja kolmannen osapuolen aineistot säilyttävät omat ehtonsa."
+          ],
+          "links": [
+            {
+              "label": "Atlasin lisensointiopas",
+              "href": "https://github.com/Polityra/Polityra-Atlas/blob/HEAD/LICENSES.md"
+            }
+          ]
+        },
+        {
+          "id": "brand",
+          "title": "Nimet ja logot",
+          "text": [
+            "Ohjelmistolisenssi ei myönnä oikeuksia käyttää Polityran nimeä, logoja tai tavaramerkkejä laajemmin kuin lisenssi kuvaa."
+          ],
+          "links": [
+            {
+              "label": "Brändi-sivu",
+              "href": "/brand"
+            }
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "hero": {
+        "title": "Käyttö-",
+        "accent": "ehdot.",
+        "description": "Perusehdot polityra.org-käytölle."
+      },
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Mitä nämä ehdot kattavat",
+          "text": [
+            "Nämä ehdot kattavat polityra.org-verkkosivuston. Kunkin projektin ohjelmisto on omalla lisenssillään ja isännöidyillä projektipalveluilla voi olla omat ehtonsa."
+          ]
+        },
+        {
+          "id": "use",
+          "title": "Verkkosivuston käyttö",
+          "text": [
+            "Voit selata, linkittää ja jakaa tätä verkkosivustoa. Älä:"
+          ],
+          "list": [
+            "Häiritä sivustoa tai yritä päästä sille luvatta",
+            "Esiinny Polityrana, sen projekteina tai ylläpitäjinä",
+            "Käytä sivustoa mihinkään laittomaan"
+          ]
+        },
+        {
+          "id": "software",
+          "title": "Avoimen lähdekoodin ohjelmisto",
+          "text": [
+            "Polityran projektien lähdekoodi julkaistaan kunkin projektin koodivaraston lisenssin mukaisesti. Useimmissa tapauksissa käytössä on Apache License 2.0. Jos nämä käyttöehdot ja ohjelmistolisenssi ovat ristiriidassa, ohjelmiston käyttöön sovelletaan kyseistä lisenssiä."
+          ],
+          "links": [
+            {
+              "label": "Lisensointi",
+              "href": "/license"
+            }
+          ]
+        },
+        {
+          "id": "information",
+          "title": "Ei asiantuntijaneuvontaa",
+          "text": [
+            "Sisältö tutkimuksesta, analyysista tai tekniikasta on yleistä tietoa. Se ei ole oikeudellista, taloudellista, turvallisuus- tai päätöksenteon neuvontaa. Varmista tärkeä tieto itsenäisesti."
+          ]
+        },
+        {
+          "id": "warranty",
+          "title": "Ei takuuta",
+          "text": [
+            "Verkkosivusto toimitetaan sellaisenaan. Siltä osin kuin laki sallii, Polityra ei takaa, että se on tarkka, täydellinen tai aina saatavilla, eikä se vastaa sen käytöstä aiheutuvasta vahingosta. Lain nojalla sinulla olevat oikeudet eivät muutu."
+          ]
+        },
+        {
+          "id": "external",
+          "title": "Ulkoiset linkit",
+          "text": [
+            "Sivusto linkittää palveluihin kuten GitHubiin ja Discordiin. Niiden omat käyttöehdot ja tietosuojakäytännöt soveltuvat."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Muutokset",
+          "text": [
+            "Näitä ehtoja voi päivittää. Muutokset näkyvät verkkosivustokoodivaraston julkisessa historiassa."
+          ],
+          "links": [
+            {
+              "label": "Verkkosivustokoodivarasto",
+              "href": "https://github.com/Polityra/Polityra-Org"
+            }
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "hero": {
+        "title": "Tietosuoja,",
+        "accent": "selkein sanoin.",
+        "description": "Mitä tämä verkkosivusto tekee ja ei tee sinua koskevalla tiedolla."
+      },
+      "sections": [
+        {
+          "id": "scope",
+          "title": "Soveltamisala",
+          "text": [
+            "Tämä tietosuojailmoitus koskee polityra.org-verkkosivustoa. Projektien omat palvelut, kuten Polityra Atlaksen tai Polityra Studion mahdolliset isännöidyt versiot, käsittelevät tietoja erillisten käytäntöjensä mukaisesti."
+          ]
+        },
+        {
+          "id": "site",
+          "title": "Mitä verkkosivusto kerää",
+          "text": [
+            "Sivustolla ei ole yhteydenottolomaketta, uutiskirjetilausta tai analytiikkaskriptejä. Kirjautumistilan tarkistamista varten palvelin voi käsitellä selaimesi Polityran palvelulle lähettämiä evästeitä."
+          ],
+          "links": [
+            {
+              "label": "Evästetiedote",
+              "href": "/cookies"
+            }
+          ]
+        },
+        {
+          "id": "logs",
+          "title": "Palvelinlokit",
+          "text": [
+            "Hosting- ja verkkopalveluntarjoajat voivat käsitellä sivuston toimittamisen ja suojaamisen kannalta tarpeellisia teknisiä tietoja, kuten IP-osoitetta, selaimen tyyppiä ja pyyntöjen ajankohtia."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "Kun otat yhteyttä",
+          "text": [
+            "Jos otat yhteyttä sähköpostitse, julkaiset viestin GitHubissa tai liityt yhteisön keskusteluun, voimme käsitellä lähettämääsi sisältöä. GitHubin issuet ja keskustelut ovat julkisia, joten älä julkaise niissä arkaluonteisia tietoja."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Sinun valintasi ja oikeutesi",
+          "text": [
+            "Riippuen asuinpaikastasi sinulla voi olla oikeus tutustua, korjata tai poistaa sinua koskevia henkilötietoja ja tehdä valitus tietosuojaviranomaiselle."
+          ],
+          "links": [
+            {
+              "label": "Sähköposti Atlas-tiimille",
+              "href": "mailto:polityraatlas@gmail.com"
+            }
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "Muutokset",
+          "text": [
+            "Päivitämme tätä ilmoitusta, jos verkkosivuston tietojenkäsittely muuttuu."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "hero": {
+        "title": "Eväste-",
+        "accent": "tiedote.",
+        "description": "Lyhyt selitys evästeistä polityra.org-sivustolla."
+      },
+      "sections": [
+        {
+          "id": "use",
+          "title": "Evästeet tällä sivustolla",
+          "text": [
+            "Verkkosivuston oma koodi ei aseta mainos- tai analytiikkaevästeitä. Jos selaimessasi on tälle sivustolle tallennettu kirjautumiseväste, palvelin voi käyttää sitä kirjautumistilan tarkistamiseen."
+          ]
+        },
+        {
+          "id": "third",
+          "title": "Muut palvelut",
+          "text": [
+            "Linkkien kautta käyttämäsi ulkopuoliset palvelut, kuten GitHub ja Discord, käyttävät evästeitä omien käytäntöjensä mukaisesti."
+          ]
+        },
+        {
+          "id": "control",
+          "title": "Sinun hallintasi",
+          "text": [
+            "Voit estää tai poistaa evästeitä selaimen asetuksista. Voit silti lukea tätä verkkosivustoa ilman niitä."
+          ]
+        }
+      ]
+    }
+  },
+  "notFound": {
+    "badge": "Navigointivirhe",
+    "eyebrow": "Kartan ulkopuolella",
+    "titleLine1": "Tätä sivua",
+    "titleLine2": "ei ole olemassa.",
+    "description": "Etsimäsi sivu on ehkä siirtynyt, poistettu tai ei ole koskaan ollut olemassa. Palautetaan sinut radalle.",
+    "backHome": "Takaisin etusivulle",
+    "looking": "Saatat etsiä",
+    "aboutPolityra": "Tietoja Polityrasta",
+    "projects": "Projektit",
+    "contact": "Yhteystiedot",
+    "github": "GitHub",
+    "returnLink": "Palaa Polityraan"
+  },
+  "errorPage": {
+    "eyebrow": "Sivuvirhe",
+    "title": "Jotain meni pieleen.",
+    "description": "Sivua ei voitu ladata. Voit yrittää uudelleen tai palata etusivulle.",
+    "retry": "Yritä uudelleen",
+    "home": "Siirry etusivulle"
+  }
+}

@@ -1,42 +1,42 @@
-/* eslint-disable react/jsx-no-undef */
-/* eslint-disable react/no-unescaped-entities */
-
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { FolderOpenDot, Info, MousePointer } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
-  CheckCircle2,
-  Code2,
   ExternalLink,
-  Layers3,
-  Users,
 } from "lucide-react";
 
 import {
   Container,
   PageShell,
-  SectionHeading,
 } from "@/components/marketing/primitives";
-import { getProject, projects } from "@/lib/projects";
+import {
+  AtlasMark,
+  StudioMark,
+} from "@/components/marketing/marks";
+import { getProject, projectSlugs, type Project } from "@/lib/projects";
+import type { Locale } from "@/lib/i18n/config";
+import { getLocale, getTexts } from "@/lib/i18n/server";
+import { localizedHref } from "@/lib/i18n/routes";
+import type { Texts } from "@/lib/i18n/texts";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 
 type ProjectPageProps = {
-  params: Promise<{ slug: string }>;
-};
+  params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return projectSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const t = await getTexts();
+  const project = getProject(slug, t);
 
   if (!project) {
     return {
@@ -45,7 +45,7 @@ export async function generateMetadata({
     };
   }
 
-  return pageMetadata({
+  return await pageMetadata({
     title: project.seoTitle ?? project.name,
     description: project.description,
     path: `/projects/${project.slug}`,
@@ -54,7 +54,9 @@ export async function generateMetadata({
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const t = await getTexts();
+  const locale = await getLocale();
+  const project = getProject(slug, t);
 
   if (!project) {
     notFound();
@@ -66,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         "@type": "SoftwareSourceCode",
         name: project.name,
         description: project.description,
-        url: `${siteUrl}/projects/${project.slug}`,
+        url: new URL(localizedHref(`/projects/${project.slug}`, locale), siteUrl).toString(),
         codeRepository: project.repository,
         author: { "@id": `${siteUrl}/#organization` },
       }
@@ -74,18 +76,24 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <PageShell>
-      <Hero project={project} />
-      <ProjectOverview project={project} />
-      <FocusAreas project={project} />
-      <ProjectAudience project={project} />
-      <FinalCta />
+      {projectStructuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(projectStructuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <Hero project={project} t={t} locale={locale} />
+      <ProjectDetails project={project} t={t} />
+      <FinalCta t={t} locale={locale} />
     </PageShell>
   );
 }
 
-type Project = NonNullable<ReturnType<typeof getProject>>;
+function Hero({ project, t, locale }: { project: Project; t: Texts; locale: Locale }) {
+  const page = t.pages.project;
 
-function Hero({ project }: { project: Project }) {
   return (
     <section className="relative isolate overflow-hidden pb-6 pt-16 sm:pb-8 sm:pt-24">
       <div
@@ -95,11 +103,11 @@ function Hero({ project }: { project: Project }) {
 
       <Container className="relative">
         <Link
-          href="/projects"
+          href={localizedHref("/projects", locale)}
           className="inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-cobalt"
         >
           <ArrowLeft className="h-4 w-4" />
-          All projects
+          {t.shared.allProjects}
         </Link>
 
         <div className="mt-7">
@@ -115,9 +123,7 @@ function Hero({ project }: { project: Project }) {
               />
             ) : (
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cobalt text-white">
-                  <Layers3 className="h-6 w-6" />
-                </div>
+                {project.slug === "polityra-studio" ? <StudioMark /> : <AtlasMark />}
 
                 <span className="text-2xl font-semibold tracking-tight text-ink">
                   {project.name}
@@ -142,21 +148,21 @@ function Hero({ project }: { project: Project }) {
                 rel="noopener noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cobalt px-7 text-sm font-semibold text-white transition-colors hover:bg-cobalt-dark"
               >
-                View repository
+                {page.viewRepository}
                 <ExternalLink className="h-4 w-4" />
               </a>
             ) : (
               <span className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-surface px-6 text-sm font-medium text-muted">
                 <span className="h-2 w-2 rounded-full bg-lime" />
-                Public destination not yet available
+                {page.notYetAvailable}
               </span>
             )}
 
             <Link
-              href="/projects"
+              href={localizedHref("/projects", locale)}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface/70 px-7 text-sm font-semibold text-ink transition-colors hover:border-cobalt"
             >
-              All projects
+              {t.shared.allProjects}
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
@@ -166,198 +172,109 @@ function Hero({ project }: { project: Project }) {
   );
 }
 
-function ProjectOverview({ project }: { project: Project }) {
+/** One row of the page: heading on the left, content on the right. */
+function Row({
+  eyebrow,
+  start,
+  accent,
+  children,
+}: {
+  eyebrow: string;
+  start: string;
+  accent: string;
+  children: ReactNode;
+}) {
   return (
-    <section className="border-y border-line bg-surface py-20 sm:py-28">
-      <Container>
-        <div className="relative overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-cobalt-50 via-white to-white p-8 sm:p-12 lg:p-16">
-          {/* soft glow in the corner */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cobalt/10 blur-3xl"
-          />
-
-          <div className="relative">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
-                <Code2 className="h-5 w-5" />
-              </div>
-              <span className="rounded-full border border-cobalt-200 bg-white/80 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
-                01 / Project overview
-              </span>
-            </div>
-
-            <h2 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl lg:text-6xl">
-              Understanding the{" "}
-              <span className="text-cobalt-700">bigger picture.</span>
-            </h2>
-
-            <p className="mt-8 max-w-4xl text-lg leading-8 text-[#3f4557] sm:text-xl sm:leading-9">
-              {project.description}
-            </p>
-
-            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-line bg-white/80 p-5 backdrop-blur-sm">
-              <Info className="mt-0.5 h-5 w-5 shrink-0 text-cobalt-700" />
-              <p className="text-sm leading-7 text-[#5b6275]">
-                {project.note}
-              </p>
-            </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+    <div className="grid gap-8 border-t border-line py-12 first:border-t-0 sm:py-16 lg:grid-cols-[18rem_1fr] lg:gap-16">
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <p className="text-sm text-muted">{eyebrow}</p>
+        <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.035em] text-ink">
+          {start}
+          <span className="text-cobalt-700">{accent}</span>
+        </h2>
+      </div>
+      <div className="min-w-0 max-w-2xl">{children}</div>
+    </div>
   );
 }
 
-function FocusAreas({ project }: { project: Project }) {
+function ProjectDetails({ project, t }: { project: Project; t: Texts }) {
+  const { overview, focus, audience } = t.pages.project;
+
   return (
-    <section className="py-20 sm:py-28">
+    <section className="border-t border-line bg-surface">
       <Container>
-        {/* Header, same pattern as 01 and 03 */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
-                <CheckCircle2 className="h-5 w-5" />
-              </div>
-              <span className="rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
-                02 / Focus areas
-              </span>
-            </div>
-
-            <h2 className="mt-8 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
-              What the project{" "}
-              <span className="text-cobalt-700">focuses on.</span>
-            </h2>
-          </div>
-
-          <p className="max-w-sm text-base leading-7 text-body">
-            The following areas describe the project's scope and intended
-            direction.
+        <Row eyebrow={overview.eyebrow} start={overview.titleStart} accent={overview.titleAccent}>
+          <p className="text-xl leading-8 text-ink">{project.description}</p>
+          <p className="mt-6 rounded-2xl bg-canvas p-5 text-sm leading-7 text-body">
+            {project.note}
           </p>
-        </div>
+        </Row>
 
-        {/* Cards */}
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {project.focusAreas.map((area, index) => (
-            <article
-              key={area}
-              className="group flex min-h-[200px] flex-col justify-between rounded-3xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-200 hover:shadow-[var(--shadow-panel)] sm:p-7"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex size-10 items-center justify-center rounded-xl bg-cobalt/10 text-cobalt transition-colors group-hover:bg-cobalt group-hover:text-white">
-                  <CheckCircle2 className="size-5" />
-                </div>
+        <Row eyebrow={focus.eyebrow} start={focus.titleStart} accent={focus.titleAccent}>
+          <p className="text-base leading-7 text-body">{focus.intro}</p>
+          <ul className="mt-6 border-t border-line">
+            {project.focusAreas.map((area) => (
+              <li key={area} className="flex gap-4 border-b border-line py-4">
+                <span aria-hidden="true" className="mt-[0.6rem] size-1.5 shrink-0 bg-cobalt" />
+                <span className="text-base leading-7 text-ink">{area}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm leading-6 text-muted">{focus.disclaimer}</p>
+        </Row>
 
-                <span className="font-mono text-xs text-muted">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
+        <Row eyebrow={audience.eyebrow} start={audience.titleStart} accent={audience.titleAccent}>
+          <p className="text-lg leading-8 text-ink">{project.audience}</p>
 
-              <p className="mt-10 text-lg font-semibold leading-snug tracking-tight text-ink">
-                {area}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        {/* Disclaimer, same callout style as 01 */}
-        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-line bg-surface p-5">
-          <Info className="mt-0.5 size-5 shrink-0 text-cobalt-700" />
-          <p className="text-sm leading-7 text-muted">
-            These items describe the project's focus and intended scope. They
-            should not be interpreted as confirmation that every capability is
-            currently implemented.
-          </p>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-function ProjectAudience({ project }: { project: Project }) {
-  return (
-    <section className="border-y border-line bg-canvas py-20 sm:py-28">
-      <Container>
-        <div className="overflow-hidden rounded-[32px] border border-line bg-surface shadow-[0_24px_60px_-30px_rgb(21_24_39/0.18)]">
-          <div className="p-8 sm:p-12 lg:p-16">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cobalt text-white">
-                <Users className="h-5 w-5" />
-              </div>
-              <span className="rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cobalt-700">
-                03 / Intended audience
-              </span>
-            </div>
-
-            <h2 className="mt-8 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-ink sm:text-5xl">
-              Who it is <span className="text-cobalt-700">for.</span>
-            </h2>
-
-            <p className="mt-6 max-w-4xl text-lg leading-8 text-[#3f4557] sm:text-xl sm:leading-9">
-              {project.audience}
+          <div className="mt-8 flex flex-col items-start gap-4 border-t border-line pt-6">
+            <p className="text-sm leading-6 text-muted">
+              {project.repository ? audience.sourcePublic : audience.noRepo}
             </p>
-          </div>
-
-          {/* Bottom strip: action or status */}
-          <div className="flex flex-col gap-4 border-t border-line bg-night px-8 py-6 text-white sm:flex-row sm:items-center sm:justify-between sm:px-12 lg:px-16">
             {project.repository ? (
-              <>
-                <p className="text-sm text-white/75">
-                  The source code is public. Read it, follow along, or contribute.
-                </p>
-                <a
-                  href={project.repository}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-ink transition-colors hover:bg-lime/90"
-                >
-                  Explore the repository
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </>
+              <a
+                href={project.repository}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-semibold text-white transition-colors hover:bg-cobalt-700"
+              >
+                {audience.exploreRepo}
+                <ArrowUpRight className="size-4" />
+              </a>
             ) : (
-              <>
-                <p className="text-sm text-white/75">
-                  A public repository, demo, or documentation link has not
-                  been supplied for this project.
-                </p>
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/80">
-                  <span className="h-2 w-2 rounded-full bg-lime" />
-                  Not yet available
-                </span>
-              </>
+              <span className="text-sm font-medium text-ink">{audience.notAvailable}</span>
             )}
           </div>
-        </div>
+        </Row>
       </Container>
     </section>
   );
 }
 
-function FinalCta() {
+function FinalCta({ t, locale }: { t: Texts; locale: Locale }) {
+  const page = t.pages.project;
+
   return (
     <section className="hero-atmosphere-dark relative isolate overflow-hidden py-20 text-white sm:py-28">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">
-            The wider ecosystem
+            {page.finalCta.eyebrow}
           </p>
 
           <h2 className="mt-6 text-3xl font-semibold tracking-tight sm:text-5xl">
-            Explore what else Polityra is building.
+            {page.finalCta.title}
           </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
-            Discover other independent initiatives and find out how you can
-            contribute to their development.
+            {page.finalCta.text}
           </p>
 
           <Link
-            href="/projects"
+            href={localizedHref("/projects", locale)}
             className="mt-9 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-lime px-7 text-sm font-semibold text-ink transition-colors hover:bg-lime/90"
           >
-            Browse all projects
+            {page.finalCta.browse}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

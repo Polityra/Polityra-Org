@@ -1,30 +1,33 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { footerColumns } from "./site-links";
+import { getLocale } from "@/lib/i18n/server";
+import { getDictionary } from "@/lib/i18n/texts";
+import { localizedHref } from "@/lib/i18n/routes";
 
-export function Footer() {
+export async function Footer() {
+  const locale = await getLocale();
+  const t = getDictionary(locale);
+
   return (
     <footer className="bg-night text-white">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 py-16 lg:grid-cols-[1.2fr_3fr]">
           <div>
-            <Logo tone="dark" />
+            <Logo tone="dark" href={localizedHref("/", locale)} />
             <p className="mt-5 max-w-[16rem] text-sm leading-6 text-white/60">
-              Open technology. Built for everyone. An independent home for open-source projects.
+              {t.footer.tagline}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
-            {footerColumns.map((column) => (
+            {t.footer.columns.map((column) => (
               <div key={column.title}>
                 <h2 className="text-[13px] font-medium text-white">{column.title}</h2>
                 <ul className="mt-4 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <Link
-                        href={link.href}
-                        target={link.external ? "_blank" : undefined}
-                        rel={link.external ? "noreferrer" : undefined}
+                        href={localizedHref(link.href, locale)}
                         className="text-[13px] text-white/60 transition-colors hover:text-white"
                       >
                         {link.label}
@@ -38,7 +41,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Polityra · Released under the Apache License 2.0</p>
+          <p>{t.footer.copyright}</p>
         </div>
       </div>
     </footer>

@@ -1,5 +1,3 @@
-/* eslint-disable react/no-unescaped-entities */
-
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -12,8 +10,14 @@ import {
 
 import { PageShell, Container } from "@/components/marketing/primitives";
 import { Button } from "@/components/ui/button";
+import { getLocale, getTexts } from "@/lib/i18n/server";
+import { localizedHref } from "@/lib/i18n/routes";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTexts();
+  const locale = await getLocale();
+  const nf = t.notFound;
+
   return (
     <PageShell>
       <section className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden py-20 sm:py-28">
@@ -34,7 +38,7 @@ export default function NotFound() {
             <div className="animate-fade-up mb-8 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-4 py-2 backdrop-blur">
               <span className="size-1.5 rounded-full bg-cobalt" />
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-                Navigation error
+                {nf.badge}
               </span>
             </div>
 
@@ -74,18 +78,17 @@ export default function NotFound() {
             <div className="animate-fade-up">
               <p className="hero-eyebrow justify-center">
                 <span className="hero-eyebrow-dot" />
-                Off the map
+                {nf.eyebrow}
               </p>
 
               <h1 className="mt-5 text-4xl font-semibold tracking-tight text-ink sm:text-6xl">
-                This page
+                {nf.titleLine1}
                 <br />
-                <span className="hero-title-accent">doesn't exist.</span>
+                <span className="hero-title-accent">{nf.titleLine2}</span>
               </h1>
 
               <p className="hero-description mx-auto mt-6 max-w-lg">
-                The page you're looking for may have moved, been removed,
-                or never existed. Let's get you back on track.
+                {nf.description}
               </p>
             </div>
 
@@ -97,9 +100,9 @@ export default function NotFound() {
                 variant="dark"
                 className="w-full rounded-full px-7 sm:w-auto"
               >
-                <Link href="/">
+                <Link href={localizedHref("/", locale)}>
                   <Home className="mr-2 size-4" />
-                  Back to homepage
+                  {nf.backHome}
                   <ArrowRight className="ml-2 size-4" />
                 </Link>
               </Button>
@@ -110,8 +113,8 @@ export default function NotFound() {
                 variant="outline"
                 className="w-full rounded-full bg-transparent px-7 sm:w-auto"
               >
-                <Link href="/projects">
-                  Explore projects
+                <Link href={localizedHref("/projects", locale)}>
+                  {t.shared.exploreProjects}
                   <ArrowUpRight className="ml-2 size-4" />
                 </Link>
               </Button>
@@ -120,31 +123,31 @@ export default function NotFound() {
             {/* Additional navigation */}
             <div className="animate-fade-up mt-16 border-t border-line pt-8">
               <p className="mb-5 text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                You might be looking for
+                {nf.looking}
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
                 <Link
-                  href="/about"
+                  href={localizedHref("/about", locale)}
                   className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-cobalt"
                 >
-                  About Polityra
+                  {nf.aboutPolityra}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
 
                 <Link
-                  href="/projects"
+                  href={localizedHref("/projects", locale)}
                   className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-cobalt"
                 >
-                  Projects
+                  {nf.projects}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
 
                 <Link
-                  href="/contact"
+                  href={localizedHref("/contact", locale)}
                   className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-cobalt"
                 >
-                  Contact
+                  {nf.contact}
                   <ArrowUpRight className="size-3.5" />
                 </Link>
 
@@ -154,18 +157,18 @@ export default function NotFound() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-cobalt"
                 >
-                  GitHub
+                  {nf.github}
                   <ArrowUpRight className="size-3.5" />
                 </a>
               </div>
             </div>
 
             <Link
-              href="/"
+              href={localizedHref("/", locale)}
               className="mt-8 inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-ink"
             >
               <ArrowLeft className="size-3.5" />
-              Return to Polityra
+              {nf.returnLink}
             </Link>
           </div>
         </Container>

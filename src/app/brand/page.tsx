@@ -1,19 +1,26 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Download } from "lucide-react";
 import { Container, SectionHeading } from "@/components/marketing/primitives";
 import { Cta, PageHero } from "@/components/content/blocks";
+import { getLocale, getTexts } from "@/lib/i18n/server";
+import { localizedHref } from "@/lib/i18n/routes";
+import { format } from "@/lib/i18n/texts";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata({
-  title: "Brand",
-  description: "Polityra logos, colors, and naming.",
-  path: "/brand",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Brand",
+    description: "Polityra logos, colors, and naming.",
+    path: "/brand",
+  });
+}
 
+// Asset paths and color values are the same in every language.
 const logos = [
-  { name: "Polityra symbol", src: "/images/symbol.png" },
-  { name: "Polityra Atlas", src: "/images/projects/atlas-logo.png" },
-  { name: "Polityra Studio", src: "/images/projects/studio-logo.png" },
+  { src: "/images/symbol.png" },
+  { src: "/images/projects/atlas-logo.png" },
+  { src: "/images/projects/studio-logo.png" },
 ];
 
 const colors = [
@@ -23,27 +30,37 @@ const colors = [
   { name: "Canvas", value: "#F7F8F5" },
 ];
 
-export default function BrandPage() {
+export default async function BrandPage() {
+  const t = await getTexts();
+  const locale = await getLocale();
+  const hero = t.pages.brand.hero;
+  const logoTexts = t.pages.brand.logos;
+  const colorTexts = t.pages.brand.colors;
+  const finalCta = t.pages.brand.finalCta;
+
   return (
     <>
-      <PageHero title="Brand." accent="Use it with care." description="Logos and colors for writing about Polityra. Please keep proportions and do not imply endorsement." />
+      <PageHero title={hero.title} accent={hero.accent} description={hero.description} />
       <section className="border-y border-line bg-surface py-20">
         <Container>
-          <SectionHeading eyebrow="Logos" title="Download the marks." />
+          <SectionHeading eyebrow={logoTexts.eyebrow} title={logoTexts.title} />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {logos.map((l) => (
-              <figure key={l.name} className="rounded-3xl border border-line bg-canvas p-7">
-                <div className="flex h-32 items-center justify-center">
-                  <Image src={l.src} alt={`${l.name} logo`} width={200} height={100} className="max-h-24 w-auto object-contain" />
-                </div>
-                <figcaption className="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm font-semibold text-ink">
-                  {l.name}
-                  <a href={l.src} download aria-label={`Download ${l.name} logo`} className="text-cobalt-700"><Download className="size-4" /></a>
-                </figcaption>
-              </figure>
-            ))}
+            {logos.map((l, i) => {
+              const name = logoTexts.names[i];
+              return (
+                <figure key={l.src} className="rounded-3xl border border-line bg-canvas p-7">
+                  <div className="flex h-32 items-center justify-center">
+                    <Image src={l.src} alt={`${name} logo`} width={200} height={100} className="max-h-24 w-auto object-contain" />
+                  </div>
+                  <figcaption className="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm font-semibold text-ink">
+                    {name}
+                    <a href={l.src} download aria-label={format(logoTexts.downloadAria, { name })} className="text-cobalt-700"><Download className="size-4" /></a>
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
-          <SectionHeading className="mt-20" eyebrow="Colors" title="The palette." />
+          <SectionHeading className="mt-20" eyebrow={colorTexts.eyebrow} title={colorTexts.title} />
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {colors.map((c) => (
               <div key={c.name} className="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -54,7 +71,7 @@ export default function BrandPage() {
           </div>
         </Container>
       </section>
-      <Cta title="Names and trademarks." text="The software license does not grant general rights to the Polityra name or logos." href="/license" label="Licensing" />
+      <Cta title={finalCta.title} text={finalCta.text} href={localizedHref("/license", locale)} label={finalCta.label} />
     </>
   );
 }
